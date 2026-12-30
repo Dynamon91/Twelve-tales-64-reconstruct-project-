@@ -1,0 +1,4 @@
+Barn shortcut, controller movement, reset and return to gallery passed
+Hill shortcut, movement controls, reset and return to gallery passed
+All 1763 previous lake views and first 24 pictures of the connected hill replay matched
+Last lake picture at VI 17250 and hill at VI 17253 gap 3

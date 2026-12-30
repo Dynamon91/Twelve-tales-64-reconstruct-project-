@@ -13,6 +13,12 @@ with open('last.bin','wb') as bank,open('last_assets.h','w') as header,open('las
   else:
    im=art.transform(sz,Image.Transform.QUAD,box,Image.Resampling.BICUBIC)
   array=np.array(im)
+  if key=='WASH':
+   # Feather the raft perimeter into water from the same route.
+   water=np.array(frame(90493).crop((32,72,129,150)).resize(sz))
+   y,x=np.mgrid[-1:1:32j,-1:1:64j]
+   alpha=np.clip((1-(x**4+y**4)**.25)*3,0,1)[...,None]
+   array=(array*alpha+water*(1-alpha)).astype('u1')
   if key=='TARGET':
    # The live character occludes the lower center. Use the same target's upper arc.
    array[59:,58:89]=array[20::-1,58:89]
@@ -88,6 +94,11 @@ with open('last.bin','wb') as bank,open('last_assets.h','w') as header,open('las
  patch('PRESENT',93975,(33,79,172,178),(64,64))
  patch('GIFTBLUE',93942,(105,66,106,164,179,146,179,70),(64,64))
  patch('RIBBON',93942,(47,70,47,146,104,164,104,66),(64,64))
+ patch('SILT',90276,(75,104,155,177),(64,64),tile=True)
+ patch('RIPPLE',90493,(32,72,129,150),(64,64),tile=True)
+ patch('WASH',90884,(32,120,289,174),(64,32),tile=True)
+ patch('SHORE',90884,(44,64,129,91),(64,32),tile=True)
+ patch('BLUFF',90633,(27,1,297,82),(128,16))
  bank.write(bytes(-bank.tell()%16))
  print('Material bank bytes',bank.tell())
- assert bank.tell()<=0xb2800
+ assert bank.tell()<=0x72800

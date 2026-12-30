@@ -6,6 +6,17 @@ static Pixel fnTex[365568];
 #define FN_BASE fnTex
 #endif
 #include "last_assets.h"
+#ifdef BARN_CALIBRATION
+static void barnCamera(int f,int*d,int*h,int*p,int*y){
+ *d=clamp(*d+delta[0],153,375);
+ *h=clamp(*h+delta[1],40,266);
+ *p=clamp(*p+delta[2],84,174);
+ *y+=delta[3];
+}
+#else
+#include "barn_camera.h"
+#endif
+#include "swim_camera.h"
 // Projection uses the same camera and near-plane clipper as the lake.
 static void fnCamera(SqView*v,Last*g,Pixel*out,int timed){
  int f=g->f,s=g->area;
@@ -14,7 +25,7 @@ static void fnCamera(SqView*v,Last*g,Pixel*out,int timed){
   sqCam(v,w,out,0);
   if(timed){
    v->yaw=g->yaw;
-   if(f>=91122){v->dist=360;v->c.z=1040;v->c.y=w->y+238;v->c.pitch=-67;}
+   swimCamera(v,g);
   }
   v->sky=0;
  }else{
@@ -44,9 +55,11 @@ static void fnCamera(SqView*v,Last*g,Pixel*out,int timed){
   }
   if((g->air||g->h>0)&&!(timed&&f>=93646&&f<93665))h+=g->h*3/4;
   if(s==FZ_ROOM&&h>250)h=250;
+  int yaw=g->yaw;
+  if(s==FZ_ROOM&&timed)barnCamera(f,&back,&h,&foot,&yaw);
   w->x=g->x;w->z=g->z;w->t=g->t;
   int pitch=foot-47-(h-g->h*2/3)*222/back;
-  *v=(SqView){.g=w,.c={out,0,h,1400-back,g->t,160,pitch},.dist=back,.yaw=g->yaw};
+  *v=(SqView){.g=w,.c={out,0,h,1400-back,g->t,160,pitch},.dist=back,.yaw=yaw};
  }
  v->sn=hiSin(v->yaw);v->cs=hiSin(v->yaw+16);v->reverse=v->cs<0;
 }
@@ -225,25 +238,34 @@ static void fnBridge(SqView*v,Last*g){
 }
 static void fnSwim(SqView*v,Last*g){
  Shoal*w=&g->water;BrookCam*c=&v->c;
+ v->warm=1;
  if(v->sub){
-  int y=clamp(47+c->pitch-12,31,146);
-  blit(c->out,SQ_CLOUD,176,48,0,0,320,y,0);
-  blit(c->out,FN_SHALLOWS,64,64,0,y,320,180-y,0);
+  int y=clamp(47+c->pitch,12,168);
+  blit(c->out,FN_BLUFF,128,16,0,0,320,y,0);
+  blit(c->out,FN_SILT,64,64,0,y,320,180-y,0);
   for(int j=0;j<4;j++){
    int a=c->z+52+231*j;
-   basinPlane(c,a,a+231,-186,-186,FN_SHALLOWS,63,g->t/6);
-   basinPlane(c,a,a+231,0,0,FN_NIGHTWATER,63,-g->t/4);
+   basinPlane(c,a,a+231,-186,-186,FN_SILT,63,0);
+   basinPlane(c,a,a+231,0,0,FN_STONE,63,-g->t/6);
   }
   sqSubDetails(v);
  }else{
-  fnFloor(v,w->z< -157?SQ_BAY:FN_NIGHTWATER,63,FN_HILL,128,40);
-  if(v->reverse||g->f>=91115){
-   sqTile(v,-1290,1290,-358,-635,0,90,SQ_SAND,31,404,58,0);
-   sqTile(v,-1250,1250,-635,-1480,90,145,FN_TURF,63,386,201,0);
-   for(int j=0;j<16;j++)fnSprite(v,-450+j*56,sqBank(-390-j*13),-390-j*13,SQ_FROND,36,52,32,0);
-  }else fnFalls(v);
+  fnFloor(v,FN_RIPPLE,63,FN_BLUFF,128,16);
+  for(int k=1;k<=3;k++){
+   const SqDeck*d=sqDeck+k;
+   int x=d->w+43+hiSin(g->t+7*k)/47,z=d->d+45;
+   sqTile(v,d->x-x,d->x+x,d->z-z,d->z+z,0,0,FN_WASH,31,64,32,0);
+  }
+  if(v->cs<155||w->z< -235){
+   sqTile(v,-1480,1480,-358,-628,0,90,FN_SHORE,31,501,47,0);
+   sqTile(v,-1480,1480,-628,-860,90,124,SQ_LIME,63,455,65,0);
+   sqTile(v,-1480,1480,-860,-1610,124,165,FN_SHORE,31,453,93,0);
+   for(int j=0;j<6;j++)fnSprite(v,-510+j*192,sqBank(-534),-534,SQ_FROND,36,52,36,0);
+  }
+  if(v->wet)sqWake(v,w->x,w->z,38);
  }
  for(int i=0;i<3;i++)sqRaft(v,v->reverse?i+1:3-i);
+ v->low=1;
  sqFigure(v);sqSurface(v);
 }
 static void fnBarnYard(SqView*v,Last*g){
@@ -284,6 +306,7 @@ static void fnBarnYard(SqView*v,Last*g){
 }
 static void fnRoomWall(SqView*v,int a,int b,int x,int z,const Pixel*t){
  sqVertical(v,a,b,x,z,0,281,t,63,63,63,0);
+ sqVertical(v,a,b,x,z,0,17,FN_TURF,63,212,11,1);
  sqVertical(v,a,b,x,z,245,268,FN_BEAM,31,294,31,0);
 }
 static void fnCrateDraw(SqView*v,int k){
@@ -296,8 +319,17 @@ static void fnBarn(SqView*v,Last*g,int timed){
  int t=g->t,f=g->f;BrookCam*c=&v->c;
  fnFloor(v,FN_EARTH,63,FN_WHITE,64,64);
  const Pixel*paper=(v->cs<0||f>=93920)?FN_SHADE:FN_WHITE;
- sqTile(v,-420,420,-460,396,0,0,FN_STONE,63,280,283,0);
- sqTile(v,-294,296,-288,284,2,2,FN_EARTH,63,128,124,0);
+ // Lay paving in short strips. Projecting the entire floor as one quad
+ // stretches the corner of one slab across the foreground at low angles.
+ for(int i=0;i<8;i++){
+  int z=-460+107*i;
+  for(int j=0;j<8;j++){
+   if(i>=2&&i<=5&&j>=2&&j<=5)continue;
+   int x=-420+105*j;
+   sqTile(v,x,x+105,z,z+107,0,0,FN_STONE,63,63,63,0);
+  }
+ }
+ for(int i=0;i<4;i++)sqTile(v,-235,235,-250+i*118,-132+i*118,2,2,FN_EARTH,63,159,43,0);
  if(v->cs> -120)fnRoomWall(v,-412,396,412,396,paper);
  if(v->cs<120){
   fnRoomWall(v,-412,-438,412,-438,FN_SHADE);
@@ -322,6 +354,8 @@ static void fnBarn(SqView*v,Last*g,int timed){
   if(k==5&&g->z< -172&&v->cs>0)continue;
   int Z=sqZ(v,fnCrate[k][0],fnCrate[k][1]);
   if(Z<c->z+125)continue;
+  // Cut away boxes obstructing the follow camera when the player is behind them.
+  if(Z<1315&&abs_i(sqX(v,fnCrate[k][0],fnCrate[k][1]))<112&&g->h<76)continue;
   int i=n++;depth[k]=Z;
   while(i>0&&depth[order[i-1]]<depth[k]){order[i]=order[i-1];i--;}
   order[i]=k;
@@ -333,7 +367,7 @@ static void fnBarn(SqView*v,Last*g,int timed){
    fnPerson(v,g);drawn=1;
   }
   fnCrateDraw(v,k);
-  if(k==3||k==5)fnSprite(v,fnCrate[k][0],89,fnCrate[k][1],CR_W(BA_ACORN),40,48,34,0);
+  if(k==5)fnSprite(v,fnCrate[k][0],89,fnCrate[k][1],CR_W(BA_ACORN),40,48,34,0);
  }
  if(!drawn&&!(g->special>=16||f>=93936))fnPerson(v,g);
  if(g->broken&1){
@@ -372,6 +406,10 @@ static void fnBarn(SqView*v,Last*g,int timed){
   if(u>0)bquad(c,bp(c,x1,y,z1,0,63),bp(c,x2,y,z2,63,63),bp(c,x2,top,z2,63,0),bp(c,x1,top,z1,0,0),FN_GIFTBLUE,63,0);
  }
 }
+#ifndef TURN_SEARCH
+#include "turn_track.h"
+#endif
+#include "turn.h"
 static void fnDraw(Last*g,Pixel*out,int timed){
  SqView view;SqView*v=&view;fnCamera(v,g,out,timed);
  switch(g->area){
@@ -379,7 +417,7 @@ static void fnDraw(Last*g,Pixel*out,int timed){
   case FZ_DOOR:fnGate(v,g);break;
   case FZ_HIVE:fnBees(v,g);break;
   case FZ_BRIDGE:fnBridge(v,g);break;
-  case FZ_SWIM:fnSwim(v,g);return;
+  case FZ_SWIM:if(timed&&g->f>=91120)turnShot(v,g);else fnSwim(v,g);return;
   case FZ_PAD:fnBarnYard(v,g);break;
   case FZ_ROOM:fnBarn(v,g,timed);break;
   default:return;

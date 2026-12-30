@@ -6,11 +6,13 @@ This independent preservation project studies how *Twelve Tales: Conker 64* look
 
 The project has two ways to explore a scene. **Live play** lets you test movement, collisions and possible routes with a controller. **Timed replay** follows the recorded actions so you can compare camera angles, animation and event timing against the same source frames.
 
-[Build instructions](#build-and-verify) · [Controller guide](#controller-guide) · [Development checklist](project/N64-35-checklist.md) · [Technical notes](project/README.md)
+[Build instructions](#build-and-verify) · [Controller guide](#controller-guide) · [Development checklist](project/N64-38-checklist.md) · [Technical notes](project/README.md)
 
 ## Current status
 
-**Build 35** is a playable research prototype. Work on the first recording has reached its last frame, partway through a restart. The recording leaves parts of the world, progression and game rules unresolved.
+The latest revision follows the overhead shoreline turn with a pitched camera and a curved beach mesh. See the [paired measurements](project/turn_changes.csv) and [reproduction notes](project/N64-38-checklist.md).
+
+**Build 38** is a playable research prototype. Work on the first recording has reached its last frame, partway through a restart. The recording leaves parts of the world, progression and game rules unresolved.
 
 | Area | Current implementation |
 | --- | --- |
@@ -45,10 +47,10 @@ sha256sum -c SHA256SUMS
 sh test35.sh
 ```
 
-The build produces `project/Twelve-Tales-N64-35.z64`, a **64 MiB big-endian NTSC** cartridge image. The [checksum manifest](project/SHA256SUMS) covers the cartridge, compiled program and data banks. The reference cartridge SHA-256 is
+The build produces `project/Twelve-Tales-N64-38.z64`, a **64 MiB big-endian NTSC** cartridge image. The [checksum manifest](project/SHA256SUMS) covers the cartridge, compiled program and data banks. The reference cartridge SHA-256 is
 
 ```text
-2607a7aa58a30f3eca9774467bc357066c69bbc9a1dd8ad0ed8e430a5ea367fb
+f3dcafc940591f999d291076adcb5d4702091c26af5b13506335182fc28d7279
 ```
 
 See the [technical notes](project/README.md#emulator-verification-and-capture) for the emulator configuration and separate replay tests.

@@ -1,3 +1,7 @@
+# Build 36 technical notes
+
+See the [current checklist](N64-36-checklist.md) and [build instructions](../README.md#build-and-verify). The following Build 35 measurements and older release notes are kept for reference.
+
 # Twelve Tales · Nintendo 64 prototype 35
 
 **The first recording now reaches its final image.** Build 35 continues from the windmill shore through the barn, the present, the illustrated book and the recorded restart. This segment spans frames 87,788–95,944, starting at 58:31.52 and ending at 1:03:57.80 exclusive. The preview lasts 5 minutes 26.28 seconds. Frame numbers start at zero.

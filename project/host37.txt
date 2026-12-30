@@ -1,0 +1,67 @@
+Ramp, arch, side collision, landing, pickup, descent and reset passed.
+Airborne stomp and pumpkin break passed.
+Air attack, invalid controls, moving pair, award, revisit, updated book and reset passed.
+Dialogue, transition, hit, recovery, all outdoor acorns, persistence and reset passed.
+Forward, back, return, one-shot present and reset passed.
+Dive, resurface, raft ride and jump passed.
+Tree lesson, early press, loop, launch, landing, revisit and reset passed.
+Book unlock, paused movement, bridge bounds, door, guide, roof jump and descent passed.
+Sign collision, fork, automatic and manual guide, chase, farm punch passed.
+Windmill exit, hillside pickups, plank edge, hill entry, persistence and reset passed.
+Carpet, L selection, frog, late jump rejection, landing jump and single gift passed.
+Barn guard, stomp, pickup, door, cage, both crate walls and both acorns passed.
+Left crate ascent, full rafter circuit, crate jump, pickups and fall passed.
+Cage roof, repeated jump, closed cage, right box stomp, three hits, cooldown, persistence and reset passed.
+Berri spawn, tutorial order, camera axes, jump, boundary isolation and reset passed.
+Review gate, ground charge, pumpkin contact, recovery, reset and airborne rejection passed.
+Look lock, zoom toggle, trunk collision, night review, recall and reset passed.
+290 ridge samples, swing loop, release, landing, acorn, edge and reset passed.
+Roof departure, hill sequence, bridge ascent, jump, rail, closed door and reset passed.
+Pool approach, fish timing, jump, dive, ledge, exit and reset passed.
+Swim distance, boundaries, both taunts, no gift and reset passed.
+Shore transfer, swim limit, exit jump, acorn, flash, no repeat and reset passed.
+Scarecrow approach, lesson lock, missed stomp, two impacts, reset and no gift passed.
+Companion call, solo miss, paired stomp, reaction, follow and reset passed.
+Channel review, jump, contact, closed grille, stomp, grassy bank and reset passed.
+Brook access, stream entry, two-way pier collision, vault, flash, bridge, bank, reset and no award passed.
+Basin entry, bank return, second splash, dive, surface, two-way pier and coral collision, beach and reset passed.
+Lesson 3 entry, trunk and post, prompts, attack range and second hit, pause, clock freeze, resume, reset and quit passed.
+12400 render passes complete.
+Jump, landing, camera, bridge limits, reset and 100000 mixed movement ticks passed.
+2547 frames tested for complete coverage, 0 failed
+10380 frames tested for complete coverage, 0 failed
+3972 frames tested for complete coverage, 0 failed
+508 hill views checked, all pixels covered, 5 dialogue cues
+4132 replay ticks and hill-to-field views covered, 7 contacts, 4 pickups
+Live input stepper reached gift. Waits, out-of-range attacks, wrong moves, four lessons, crate, pickup reuse and reset passed.
+20000 mixed input ticks in bounds
+3326 ticks, 939 scheduled views, gift, two conversations, pier, dive and pursuit checked
+Waiting, jump and spin, two-way entry, gift loss at the bridge, constrained diving, return to surface and reset passed
+20000 mixed input ticks and 426 extra camera checks passed
+Pickup mask 1 at 83152
+Pickup mask 3 at 86058
+7154 ticks, 1763 rendered views, two acorns, clamber and bank exit checked
+584 additional live camera raster checks passed
+pose x=0 z=219 y=16 mode=1 on=2 flags=0 stage=2
+pose x=0 z=451 y=-27 mode=3 on=3 flags=1 stage=2
+pose x=0 z=756 y=43 mode=1 on=4 flags=1 stage=4
+pose x=0 z=876 y=157 mode=2 on=0 flags=1 stage=4
+pose x=-240 z=-667 y=90 mode=1 on=6 flags=3 stage=7
+Dive, ascent, ledge grab, release, three rafts, two steps, pickups, beach and reset passed
+50000 further mixed input ticks in bounds
+8157 ticks, 1844 views and four timed crate events. Last source frame 95944
+1120 extra live render checks passed
+area=1 x=0 z=0 h=0 f=88386 crates=0
+area=2 x=0 z=0 h=0 f=88988 crates=0
+area=3 x=0 z=0 h=0 f=89769 crates=0
+area=4 x=-217 z=-368 h=-10 f=90475 crates=0
+area=5 x=0 z=0 h=0 f=90535 crates=0
+area=6 x=0 z=-364 h=0 f=92119 crates=0
+area=6 x=-160 z=-237 h=0 f=92225 crates=8
+area=6 x=80 z=0 h=0 f=92354 crates=9
+area=6 x=210 z=45 h=0 f=92410 crates=13
+area=6 x=215 z=175 h=0 f=93937 crates=15
+area=6 x=140 z=-1 h=91 f=92261 crates=0
+Live traversal, door refusal, hive collision, swimming, beach, bounce, grate, barn, spin, climb, aerial break, book and end passed
+Stationary spin beside first crate passed
+60000 additional mixed input ticks passed

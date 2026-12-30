@@ -49,10 +49,12 @@ static int l3Prompt(World*w){
 }
 // All parts of the target rotate around a common pivot, preserving depth.
 typedef struct {BrookCam *c;int sine,cosine,lift,turn,side,cx,cz;} L3Rig;
+static int turnSin,turnCos=256;
 static BrookPoint l3Point(L3Rig *r,int x,int y,int z,int u,int v){
  int a=(x*r->turn+z*r->side)/256,d=(z*r->turn-x*r->side)/256;
  int py=71+r->lift+(d*r->sine+(y-71)*r->cosine)/256;
  int pz=r->cz+(d*r->cosine-(y-71)*r->sine)/256;
+ if(turnSin){int d0=pz-1400; pz=1400+(d0*turnCos-py*turnSin)/256;py=(py*turnCos+d0*turnSin)/256;}
  return bp(r->c,r->cx+a,py,pz,u,v);
 }
 static void l3Face(L3Rig*r,BrookPoint a,BrookPoint b,BrookPoint d,BrookPoint e,const Pixel*tex,int mask,int shade){

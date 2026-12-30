@@ -7,7 +7,7 @@ static Pixel sqTex[224256];
 #endif
 #include "shoal_assets.h"
 typedef struct {int x,y,z,u,v;} SqV;
-typedef struct {BrookCam c;Shoal*g;int yaw,sn,cs,sub,wet,high,low,sky,dist,reverse;} SqView;
+typedef struct {BrookCam c;Shoal*g;int yaw,sn,cs,sub,wet,high,low,sky,dist,reverse,warm;} SqView;
 static int sqX(SqView*v,int x,int z){
  return ((x-v->g->x)*v->cs-(z-v->g->z)*v->sn)/256;
 }
@@ -97,7 +97,7 @@ static void sqCam(SqView*v,Shoal*g,Pixel*out,int timed){
  if(mode==SQ_HANG||mode==SQ_PULL)pitch=57-(h-sqTop(g->on,t))*222/back;
  v->c=(BrookCam){out,0,h,1400-back,t,160,pitch};
  v->g=g;v->yaw=yaw;v->cs=hiSin(yaw+16);v->sn=hiSin(yaw);
- v->sub=sub;v->wet=close;v->high=deck;v->low=edge;v->dist=back;v->reverse=v->cs<0;
+ v->warm=0;v->sub=sub;v->wet=close;v->high=deck;v->low=edge;v->dist=back;v->reverse=v->cs<0;
  v->sky=(f>=87103)||(g->stage>=7);
 }
 static void sqWake(SqView*v,int x,int z,int size){
@@ -270,7 +270,7 @@ static void sqSubDetails(SqView*v){
   glBand(&r,0,h,12,10,31,0,CR_W(BA_CORAL),31);
   glBand(&r,h,h+7,10,1,16,0,CR_W(BA_CORAL),31);
  }
- for(int k=0;k<21;k++){
+ for(int k=0;k<(v->warm?11:21);k++){
   int u=k*49+g->t/2;
   int X=sqX(v,(k*133)%816-383+hiSin(u)/3,(k*217)%1316-241);
   int Z=sqZ(v,(k*133)%816-383+hiSin(u)/3,(k*217)%1316-241);
@@ -294,15 +294,15 @@ static void sqSwimmer(SqView*v){
  int tx=sn*26/256,tz=1400+cs*26/256;
  int hx=-sn*17/256,hz=1400-cs*17/256;
  if(stand){tx=sn*16/256;tz=1400+cs*16/256;hx=0;hz=1400;}
- const Pixel*coat=v->sub?SQ_SKIN:GL_FUR;
- int mask=v->sub?31:15;
+ const Pixel*coat=v->sub&&!v->warm?SQ_SKIN:GL_FUR;
+ int mask=v->sub&&!v->warm?31:15;
  for(int j=0;j<3;j++){
   if(j==(cs<0?2:0)){
    L3Rig r=glRig(c,tx,y+1,tz,turn,stand?8:-10+kick/4);
    glBand(&r,-13,4,4,9,mask,mask/2,coat,mask);
    glBand(&r,4,26,9,16,mask,1,coat,mask);
    glBand(&r,26,40,16,11,mask,0,coat,mask);
-   glBand(&r,40,52,11,1,15,0,v->sub?SQ_TIPS:GL_TIP,15);
+   glBand(&r,40,52,11,1,15,0,v->sub&&!v->warm?SQ_TIPS:GL_TIP,15);
   }else if(j==1){
    L3Rig b=glRig(c,0,y,1400,turn,tilt);
    glBand(&b,-13,0,6,12,mask,1,coat,mask);
