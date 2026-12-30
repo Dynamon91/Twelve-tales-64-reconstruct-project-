@@ -262,6 +262,7 @@ static int fnPageAt(int f){
  int i=0;while(i+1<FN_N&&fnPage[i+1][0]<=f-FN_BOOK)i++;return i;
 }
 static int fnNext(int f){
+ if(f>=93288&&f<93300)return f+4; // allow four ticks during the close pumpkin bounce
  if(f==92672)return 92680; // use the apex hold to prepare the post-impact view
  if(f==92694)return 92698;
  if(f==92698)return 92703; // one recorded impact flash before the first break

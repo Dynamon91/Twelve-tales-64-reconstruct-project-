@@ -50,10 +50,6 @@ static void cornerShot(SqView*v,Last*g){
  if(!behind)glHero(&actor,c,-1);
  if(f>=92900&&f<92914)for(int j=-1;j<=1;j++)
   brookSprite(c,actor.x+24*j,6,actor.z-8,GL_DUST,40,32,28,0);
- if(f>=92856){
-  int h=clamp(154-abs_i(f-92882)*8,0,154);
-  int px=clamp((92918-f)*4,-127,24);
-  fnSprite(v,px,h,-114,FN_GOURD,56,40,61,0);
- }
+ pumpkinReplay(c,f);
  v->g=original;
 }

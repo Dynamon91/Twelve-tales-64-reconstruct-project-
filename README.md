@@ -6,13 +6,13 @@ This independent preservation project studies how *Twelve Tales: Conker 64* look
 
 The project has two ways to explore a scene. **Live play** lets you test movement, collisions and possible routes with a controller. **Timed replay** follows the recorded actions so you can compare camera angles, animation and event timing against the same source frames.
 
-[Build instructions](#build-and-verify) · [Controller guide](#controller-guide) · [Development checklist](project/N64-40-checklist.md) · [Technical notes](project/README.md)
+[Build instructions](#build-and-verify) · [Controller guide](#controller-guide) · [Development checklist](project/N64-41-checklist.md) · [Technical notes](project/README.md)
 
 ## Current status
 
-The latest revision rebuilds the barn corner and corrects the landing beside the intact crate at frame 92,906. See the [paired measurements](project/corner_changes.csv) and [reproduction notes](project/N64-40-checklist.md).
+The barn pumpkin now uses a textured 3D mesh with eight lobes, a tapered stem and a shadow that contracts during each bounce. See the [paired measurements](project/gourd_changes.csv) and [reproduction notes](project/N64-41-checklist.md).
 
-**Build 40** is a playable research prototype. Work on the first recording has reached its last frame, partway through a restart. The recording leaves parts of the world, progression and game rules unresolved.
+**Build 41** is a playable research prototype. Work on the first recording has reached its last frame, partway through a restart. The recording leaves parts of the world, progression and game rules unresolved.
 
 | Area | Current implementation |
 | --- | --- |
@@ -47,10 +47,10 @@ sha256sum -c SHA256SUMS
 sh test35.sh
 ```
 
-The build produces `project/Twelve-Tales-N64-40.z64`, a **64 MiB big-endian NTSC** cartridge image. The [checksum manifest](project/SHA256SUMS) covers the cartridge, compiled program and data banks. The reference cartridge SHA-256 is
+The build produces `project/Twelve-Tales-N64-41.z64`, a **64 MiB big-endian NTSC** cartridge image. The [checksum manifest](project/SHA256SUMS) covers the cartridge, compiled program and data banks. The reference cartridge SHA-256 is
 
 ```text
-99aad82ee9feff0cc7591aa6ffe4cbd26790946ee1bce6fc3ae65a95dc19d6cf
+abd2c6b4fdceaae7ebe2b0a78434b7db99e1b2fe12aba032b935614dbb820aed
 ```
 
 See the [technical notes](project/README.md#emulator-verification-and-capture) for the emulator configuration and separate replay tests.

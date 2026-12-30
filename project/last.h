@@ -317,6 +317,7 @@ static void fnCrateDraw(SqView*v,int k){
  sqWalls(v,x-61,x+61,z-61,z+61,0,91,FN_CRATE,63,63,63);
  if(v->c.y>91)sqTile(v,x-61,x+61,z-61,z+61,91,91,FN_LID,63,63,63,0);
 }
+#include "barn_gourd.h"
 static void fnBarn(SqView*v,Last*g,int timed){
  int t=g->t,f=g->f;BrookCam*c=&v->c;
  fnFloor(v,FN_EARTH,63,FN_WHITE,64,64);
@@ -379,16 +380,15 @@ static void fnBarn(SqView*v,Last*g,int timed){
   if(k==5)fnSprite(v,fnCrate[k][0],89,fnCrate[k][1],CR_W(BA_ACORN),40,48,34,0);
  }
  if(!drawn&&!(g->special>=16||f>=93936))fnPerson(v,g);
- if(g->broken&1){
+ if(timed&&f>=92854&&f<=93365)pumpkinReplay(c,f);
+ else if(g->broken&1){
   int x=22+hiSin(t/4)/3,z=158+(hiSin(t/6+7)/3),height=abs_i(hiSin(t/2))/5;
   if(timed&&(f>93771||f<92706))height=-100;
   if(timed&&f>93130&&f<93330)height=abs_i(hiSin((f-93130)/2))/2;
   int X=sqX(v,x,z),Z=sqZ(v,x,z);
   if(height>=0&&Z>c->z+148){
-   L3Rig r=glRig(c,X,height,Z,t/4,0);
-   glOval(&r,0,45,33,GL_GRIN,31);
-   glBand(&r,44,55,7,3,7,0,GL_LEAF,7);
-   if(t%74<27)brookSprite(c,X,height,Z-16,FN_GOURD,56,40,58,0);
+   l3Shade(c,X,Z,clamp(28-height/5,12,28));
+   pumpkinBody(c,X,height,Z,t/4,hiSin(t)/90,height<6?6:0);
   }
  }
  if(g->burst)for(int j=0;j<14;j++){
