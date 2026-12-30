@@ -6,13 +6,15 @@ This independent preservation project studies how *Twelve Tales: Conker 64* look
 
 The project has two ways to explore a scene. **Live play** lets you test movement, collisions and possible routes with a controller. **Timed replay** follows the recorded actions so you can compare camera angles, animation and event timing against the same source frames.
 
-[Build instructions](#build-and-verify) · [Controller guide](#controller-guide) · [Development checklist](project/N64-42-checklist.md) · [Technical notes](project/README.md)
+[Build instructions](#build-and-verify) · [Controller guide](#controller-guide) · [Development checklist](project/N64-43-checklist.md) · [Technical notes](project/README.md)
 
 ## Current status
 
-The barn replay now tracks the low camera under the rafters, with a separate tail pose for side views and revised crate visibility. See the [paired measurements](project/loft_changes.csv) and [reproduction notes](project/N64-42-checklist.md).
+The latest barn replay refines the side profile, the perspective of the stone floor and the view around the foreground crate. See the [Build 43 checklist](project/N64-43-checklist.md).
 
-**Build 42** is a playable research prototype. Work on the first recording has reached its last frame, partway through a restart. The recording leaves parts of the world, progression and game rules unresolved.
+**Verification data.** The source code and cartridge checksums are current for Build 43. The public CSV files retain the Build 42 measurements. The new frame-level comparisons are kept in the private verification archive. They are unnecessary for building the cartridge.
+
+**Build 43** is a playable research prototype. Work on the first recording has reached its last frame, partway through a restart. The recording leaves parts of the world, progression and game rules unresolved.
 
 | Area | Current implementation |
 | --- | --- |
@@ -47,10 +49,10 @@ sha256sum -c SHA256SUMS
 sh test35.sh
 ```
 
-The build produces `project/Twelve-Tales-N64-42.z64`, a **64 MiB big-endian NTSC** cartridge image. The [checksum manifest](project/SHA256SUMS) covers the cartridge, compiled program and data banks. The reference cartridge SHA-256 is
+The build produces `project/Twelve-Tales-N64-43.z64`, a **64 MiB big-endian NTSC** cartridge image. The [checksum manifest](project/SHA256SUMS) covers the cartridge, compiled program and data banks. The reference cartridge SHA-256 is
 
 ```text
-ddd72541900322a2a3b4b47235efe151eff38f9d36ed5051f826b4630be862a1
+4e7b3cf970634be734b35408ec16dae9d79d96df5c8bdb0bf8168079991184a8
 ```
 
 See the [technical notes](project/README.md#emulator-verification-and-capture) for the emulator configuration and separate replay tests.

@@ -42,6 +42,7 @@ static void glTail(BrookCam*c,int x,int y,int z,int yaw,int tilt){
 }
 // Shoulder, hip, jaw and tail pivots move independently of heading.
 #include "profile_tail.h"
+#include "profile_face.h"
 static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne){
  int t=g->t,x=g->x,z=g->z,y=glHeight(x,z)+g->h;
  int yaw=bow>=0?1:(g->face+g->spin)&63;
@@ -78,10 +79,12 @@ static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne
  int hy=y+37-tilt;
  L3Rig head=glRig(c,x+shift*sn/256,hy,z-shift*cs/256,yaw,-tilt/2);
  int front=cs>=-40;
+ if(lift)profileFace(&head,sweep<0?-1:1);else{
  const Pixel*face=front?GL_FACE:GL_FUR;
  glBand(&head,0,6,6,14,front?46:15,front?35:11,face,front?63:15);
  glBand(&head,6,20,14,13,front?35:11,front?9:5,face,front?63:15);
  glBand(&head,20,24,13,5,front?9:5,1,face,front?63:15);
+ }
  for(int k=-1;k<=1;k+=2){
   L3Rig ear=glRig(c,head.cx+11*k*cs/256,hy+18,head.cz-11*k*sn/256,yaw,0);
   glBand(&ear,0,7,5,2,12,1,GL_FUR,15);

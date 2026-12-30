@@ -1,3 +1,4 @@
+#include "box_view.h"
 // Screen landmarks measured at half resolution, every eight video frames.
 // Foot x,y, standing height, signed tail tilt, crate x,base,width,
 // floor seam, post x, underside of overhead beam. Depth follows apparent size.
@@ -29,24 +30,45 @@ static const short loftKey[][10]={
  {77,60,26,13,39,95,90,69,62,6},
  {86,36,26,19,47,105,96,81,53,24}
 };
+// Sample the stone floor along a receding plane. Anchor the seams to
+// the moving post and widen each slab towards the near edge.
+static void loftPaving(Pixel*out,int line,int post){
+ for(int y=line;y<180;y++){
+  int row=y-line,d=126+3*row;
+  int u=(180-post)*10240/d,du=10240/d;
+  int z=42*row/d;
+  const Pixel*strip=FN_SLABS+32*(z%12);
+  for(int x=0;x<320;x++,u+=du){
+   int i=(u>>8)&31;
+   out[320*y+x]=strip[i];
+  }
+ }
+}
 static void loftShot(SqView*v,Last*g){
  int f=g->f,t=f-93366,i=t/8,r=t%8,k[10];
  for(int j=0;j<10;j++)k[j]=(loftKey[i][j]*(8-r)+loftKey[i+1][j]*r)/4;
  BrookCam*c=&v->c;
  int line=clamp(k[7],20,180),beam=k[9],post=k[8];
+ if(f>=93414&&f<=93448)post=clamp((f-93439)*5,0,42)-14;
+ if(f>=93414&&f<=93468)beam=0;
  if((f>=93470&&f<93498)&&post>0){
   blit(c->out,FN_WHITE,64,64,0,0,clamp(post,1,320),line,0);
   if(post<320)blit(c->out,FN_LOFTWALL,48,12,post,0,320-post,line,0);
  }else blit(c->out,FN_LOFTWALL,48,12,0,0,320,line,0);
  if(line<180){
   blit(c->out,SQ_MOSS,64,32,0,line-8,320,10,0);
-  for(int j=0;j<3;j++)blit(c->out,FN_SLABS,32,12,j*107,line,107,180-line,j&1);
+  loftPaving(c->out,line,post);
  }
  Shoal local=g->water,*saved=v->g;
  local.x=local.z=0;v->g=&local;
  v->sn=0;v->cs=256;c->aim=160;c->z=1178;c->y=0;c->pitch=line-47;
  v->dist=222;
- if(post<310)fnPost(v,post-160,0,15,243,FN_BEAM);
+ if(f>=93414&&f<93468){
+  int extent=clamp(152-(f-93414)*3,0,145);
+  sqQuad(v,sqP(v,-160,line,0,0,0),sqP(v,-160+extent,line,0,63,0),
+    sqP(v,-160+extent,line-1,0,63,31),sqP(v,-160,line-28,0,0,31),FN_BEAM,31,0);
+ }
+ if(post>0&&post<310)fnPost(v,post-160,0,15,243,FN_BEAM);
  if(beam>0){
   blit(c->out,FN_THATCH,64,32,0,0,320,beam,0);
   c->pitch=beam-47;
@@ -68,11 +90,13 @@ static void loftShot(SqView*v,Last*g){
   pumpkinBody(&lens,0,-20,348,30,0,3);
  }
  int dist=222*179/k[6];
- v->yaw=f<93460?-6:f<93540?4:-3;
+ v->yaw=f<93454?-6:f<93540?4:-3;
+ boxView(f,k,&dist,&v->yaw);
  v->sn=hiSin(v->yaw);v->cs=hiSin(v->yaw+16);v->dist=dist;
  c->aim=k[4];c->z=1400-dist;c->y=clamp(35+(k[5]-line)*dist/260,35,147);
  c->pitch=k[5]-47-c->y*222/(dist-39);
  int h=k[2],lift=k[3]/2;
+ if(f>=93418&&f<93467){k[0]+=5;k[1]+=1;lift=5;}
  if(f>=93474&&f<93496){k[1]+=14;lift=15;}
  int cover=(f>=93417&&f<93471)||(f>=93545&&f<93562);
  int air=(f<93384)||(f>=93402&&f<93417)||(f>=93472&&f<93496)||(f>=93509&&f<93533)||(f>=93558&&f<93576);
