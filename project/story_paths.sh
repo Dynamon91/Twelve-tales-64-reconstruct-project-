@@ -3,7 +3,7 @@ set -eu
 D=/tmp/mupen64plus-core-master
 export LD_LIBRARY_PATH=$D/projects/unix
 gcc vi_capture.c -I"$D/src/api" -L"$LD_LIBRARY_PATH" -l:libmupen64plus.so.2 -o /tmp/check
-rom=Twelve-Tales-N64-38.z64
+rom=Twelve-Tales-N64-39.z64
 # Confirm that the original Lesson 3 quit reaches the extended opening.
 sed 's/input_sequence.inc/lesson3_sequence.inc/' controls.c |gcc -x c - -o /tmp/lesson3pad
 /tmp/lesson3pad >/tmp/controller

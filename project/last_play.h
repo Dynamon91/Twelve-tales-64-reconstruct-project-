@@ -50,7 +50,14 @@ static void fnPlay(u32*b,int replay,int start,u32 inherited,u32 origin){
     fnPageDraw(dst,k,p);storyFlush(dst);
    }
   }else{
-   if(inherited&&replay&&g.f==FN_START){
+   // Render the post-impact view into the reusable entry buffer during
+   // the apex hold. On the one-frame flash deadline only a copy remains.
+   if(replay&&g.f==92680){
+    Last ahead=g;
+    for(int i=0;i<24;i++)fnStep(&ahead,0,0,0,0,1);
+    fnDraw(&ahead,FN_READY,1);
+   }
+   if(replay&&((inherited&&g.f==FN_START)||g.f==92704)){
     for(int j=0;j<14400;j++)((unsigned long long*)dst)[j]=((unsigned long long*)FN_READY)[j];
    }else fnDraw(&g,dst,replay);
    storyFlush(dst);

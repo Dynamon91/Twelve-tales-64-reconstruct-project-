@@ -263,6 +263,9 @@ static int fnPageAt(int f){
  int i=0;while(i+1<FN_N&&fnPage[i+1][0]<=f-FN_BOOK)i++;return i;
 }
 static int fnNext(int f){
+ if(f==92672)return 92680; // use the apex hold to prepare the post-impact view
+ if(f==92694)return 92698;
+ if(f==92698)return 92703; // one recorded impact flash before the first break
  if(f>=FN_END)return FN_END+1;
  if(f>=FN_BOOK)return FN_BOOK+fnPage[fnPageAt(f)+1][0];
  static const int marks[]={87855,87920,88008,88184,88228,88360,88387,88536,88624,88712,88772,88844,89001,89152,89240,89328,89460,89540,89680,89769,89856,89972,90084,90173,90276,90468,90612,90756,90996,91140,91219,91332,91498,91572,91668,91796,91860,92064,92097,92116,92130,92148,92226,92343,92460,92616,92694,92704,92850,92906,93045,93201,93318,93474,93630,93661,93747,93888,93906,93920,93942,FN_BOOK};

@@ -17,6 +17,7 @@ static void barnCamera(int f,int*d,int*h,int*p,int*y){
 #include "barn_camera.h"
 #endif
 #include "swim_camera.h"
+#include "impact.h"
 // Projection uses the same camera and near-plane clipper as the lake.
 static void fnCamera(SqView*v,Last*g,Pixel*out,int timed){
  int f=g->f,s=g->area;
@@ -57,6 +58,7 @@ static void fnCamera(SqView*v,Last*g,Pixel*out,int timed){
   if(s==FZ_ROOM&&h>250)h=250;
   int yaw=g->yaw;
   if(s==FZ_ROOM&&timed)barnCamera(f,&back,&h,&foot,&yaw);
+  if(s==FZ_ROOM&&timed&&impactWindow(f))impactCamera(g,&back,&h,&foot,&yaw);
   w->x=g->x;w->z=g->z;w->t=g->t;
   int pitch=foot-47-(h-g->h*2/3)*222/back;
   *v=(SqView){.g=w,.c={out,0,h,1400-back,g->t,160,pitch},.dist=back,.yaw=yaw};
@@ -341,12 +343,13 @@ static void fnBarn(SqView*v,Last*g,int timed){
  if(c->y<264)sqTile(v,-531,531,-486,448,282,282,FN_THATCH,31,224,122,0);
  for(int j=-1;j<=1;j+=2){
   int b=j*231;
-  if(sqZ(v,0,b)>c->z+93){
+  if(sqZ(v,0,b)>c->z+93&&!(timed&&impactWindow(f)&&c->y>192&&sqZ(v,0,b)<1400)){
    sqWalls(v,-400,400,b-12,b+12,198,219,FN_BEAM,31,251,31);
    sqTile(v,-400,400,b-12,b+12,198,198,FN_BEAM,31,252,31,1);
   }
  }
  if(!v->reverse&&f<93920)fnSprite(v,-90,0,354,FN_BAR,84,58,187,0);
+ if(timed&&f==92703)impactLight(c->out);
  int order[6],depth[6],n=0;
  for(int k=0;k<6;k++){
   if(g->broken&(1<<k))continue;
@@ -354,6 +357,11 @@ static void fnBarn(SqView*v,Last*g,int timed){
   if(k==5&&g->z< -172&&v->cs>0)continue;
   int Z=sqZ(v,fnCrate[k][0],fnCrate[k][1]);
   if(Z<c->z+125)continue;
+#ifdef IMPACT_FIT
+  // Reproduce the full candidate sweep, including the rejected second jump.
+  if(timed&&f>=92780&&f<92914&&k==2&&Z<1460)continue;
+#endif
+  if(timed&&impactWindow(f)&&Z<1310&&abs_i(sqX(v,fnCrate[k][0],fnCrate[k][1]))<146)continue;
   // Cut away boxes obstructing the follow camera when the player is behind them.
   if(Z<1315&&abs_i(sqX(v,fnCrate[k][0],fnCrate[k][1]))<112&&g->h<76)continue;
   int i=n++;depth[k]=Z;
