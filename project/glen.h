@@ -43,13 +43,14 @@ static void glTail(BrookCam*c,int x,int y,int z,int yaw,int tilt){
 // Shoulder, hip, jaw and tail pivots move independently of heading.
 #include "profile_tail.h"
 #include "profile_face.h"
-static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne){
+static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne,int flex){
  int t=g->t,x=g->x,z=g->z,y=glHeight(x,z)+g->h;
  int yaw=bow>=0?1:(g->face+g->spin)&63;
  int cs=hiSin(yaw+16),sn=hiSin(yaw);
- int walk=g->walk&&bow<0&&!g->h;
+ int walk=g->walk&&bow<0&&!g->h&&!flex;
  int gait=walk?hiSin(g->stride)/32:g->h?5:0;
  int tilt=bow>0?bow:0;
+ if(lift&&g->f>=93474&&g->f<=93557){tilt=flex; gait=airborne?9:hiSin((g->f-93474)*5)/27;}
  int tail=bow>=0?clamp(10-bow/2,2,12):g->h?14:walk?12+hiSin(t*2)/100:6+hiSin(t)/90;
  if(!airborne)glShadow(c,x,z,23);
  if(lift)profileTail(c,x,y,z,sweep<0?1:-1,lift);else if(cs>=0)glTail(c,x,y,z,bow>=0?-13:yaw,tail);
@@ -91,7 +92,7 @@ static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne
  }
  if(!lift&&cs<0)glTail(c,x,y,z,yaw+(yaw>32?9:-9),tail);
 }
-static void glHero(Glen*g,BrookCam*c,int bow){glHeroPose(g,c,bow,0,0,0);}
+static void glHero(Glen*g,BrookCam*c,int bow){glHeroPose(g,c,bow,0,0,0,0);}
 static void glTeacher(Glen*g,BrookCam*c,int x,int z){
  if(z-c->z<135)return;
  glShadow(c,x,z,36);

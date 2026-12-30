@@ -5,5 +5,5 @@ export LD_LIBRARY_PATH=$D/projects/unix
 gcc vi_capture.c -I"$D/src/api" -L"$LD_LIBRARY_PATH" -l:libmupen64plus.so.2 -o /tmp/check
 sed "s/input_sequence.inc/last_sequence.inc/" controls.c|gcc -x c - -o /tmp/pad
 /tmp/pad >/tmp/controller
-LESSON3_LOG=1 /tmp/check Twelve-Tales-N64-43.z64 20120 >/tmp/last_capture.csv 2>last_capture.txt
+LESSON3_LOG=1 /tmp/check Twelve-Tales-N64-44.z64 20120 >/tmp/last_capture.csv 2>last_capture.txt
 wc -c /tmp/fieldframes /tmp/vi.bin

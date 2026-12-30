@@ -1,3 +1,6 @@
+#ifndef POSE_FIT
+#include "pose_track.h"
+#endif
 #include "box_view.h"
 // Screen landmarks measured at half resolution, every eight video frames.
 // Foot x,y, standing height, signed tail tilt, crate x,base,width,
@@ -100,6 +103,17 @@ static void loftShot(SqView*v,Last*g){
  if(f>=93474&&f<93496){k[1]+=14;lift=15;}
  int cover=(f>=93417&&f<93471)||(f>=93545&&f<93562);
  int air=(f<93384)||(f>=93402&&f<93417)||(f>=93472&&f<93496)||(f>=93509&&f<93533)||(f>=93558&&f<93576);
+ int flex=0;
+ if(f>=93474&&f<=93557){
+#ifdef POSE_FIT
+  const int *p=delta;
+#else
+  const signed char *p=poseTrack[(f-93474)/3];
+#endif
+  k[0]+=p[0];k[1]+=p[1];h+=p[2];
+  int impact=clamp(12-2*abs_i(f-93497),0,12)+clamp(9-2*abs_i(f-93534),0,9);
+  flex=clamp(5+impact+p[3],0,18);
+ }
  BrookCam person=*c;person.y=0;person.aim=k[0];person.pitch=k[1]-47;
  person.z=1400-222*60/h;
  Glen a={.x=0,.z=1400,.face=lift<0?10:54,.stride=g->stride,.walk=g->run,.t=g->t,.f=f,.move=air?GFLICK:0};
@@ -108,7 +122,7 @@ static void loftShot(SqView*v,Last*g){
    l3Shade(c,0,1400,77);
    sqWalls(v,-60,60,-60,60,0,50,FN_CRATE,63,63,63);
    if(c->y>50)sqTile(v,-60,60,-60,60,50,50,FN_LID,63,63,63,0);
-  }else glHeroPose(&a,&person,-1,lift<0?15:-15,abs_i(lift)+1,air);
+  }else glHeroPose(&a,&person,-1,lift<0?15:-15,abs_i(lift)+1,air,flex);
  }
  v->g=saved;
 }
