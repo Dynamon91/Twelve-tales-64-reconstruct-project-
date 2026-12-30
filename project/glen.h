@@ -41,7 +41,8 @@ static void glTail(BrookCam*c,int x,int y,int z,int yaw,int tilt){
  glBand(&r,53,68,12,1,15,0,GL_TIP,15);
 }
 // Shoulder, hip, jaw and tail pivots move independently of heading.
-static void glHero(Glen*g,BrookCam*c,int bow){
+#include "profile_tail.h"
+static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne){
  int t=g->t,x=g->x,z=g->z,y=glHeight(x,z)+g->h;
  int yaw=bow>=0?1:(g->face+g->spin)&63;
  int cs=hiSin(yaw+16),sn=hiSin(yaw);
@@ -49,8 +50,8 @@ static void glHero(Glen*g,BrookCam*c,int bow){
  int gait=walk?hiSin(g->stride)/32:g->h?5:0;
  int tilt=bow>0?bow:0;
  int tail=bow>=0?clamp(10-bow/2,2,12):g->h?14:walk?12+hiSin(t*2)/100:6+hiSin(t)/90;
- glShadow(c,x,z,23);
- if(cs>=0)glTail(c,x,y,z,bow>=0?-13:yaw,tail);
+ if(!airborne)glShadow(c,x,z,23);
+ if(lift)profileTail(c,x,y,z,sweep<0?1:-1,lift);else if(cs>=0)glTail(c,x,y,z,bow>=0?-13:yaw,tail);
  if(walk)y+=abs_i(gait)/3;
  for(int k=-1;k<=1;k+=2){
   int d=sn<0?k:-k;
@@ -85,8 +86,9 @@ static void glHero(Glen*g,BrookCam*c,int bow){
   L3Rig ear=glRig(c,head.cx+11*k*cs/256,hy+18,head.cz-11*k*sn/256,yaw,0);
   glBand(&ear,0,7,5,2,12,1,GL_FUR,15);
  }
- if(cs<0)glTail(c,x,y,z,yaw+(yaw>32?9:-9),tail);
+ if(!lift&&cs<0)glTail(c,x,y,z,yaw+(yaw>32?9:-9),tail);
 }
+static void glHero(Glen*g,BrookCam*c,int bow){glHeroPose(g,c,bow,0,0,0);}
 static void glTeacher(Glen*g,BrookCam*c,int x,int z){
  if(z-c->z<135)return;
  glShadow(c,x,z,36);

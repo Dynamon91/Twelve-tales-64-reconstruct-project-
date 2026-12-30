@@ -101,6 +101,8 @@ with open('last.bin','wb') as bank,open('last_assets.h','w') as header,open('las
  patch('SHORE',90884,(44,64,129,91),(64,32),tile=True)
  patch('BLUFF',90633,(27,1,297,82),(128,16))
  patch('CORNERCOAT',92780,(29,5,29,106,129,62,129,5),(64,16))
+ patch('LOFTWALL',93542,(62,12,62,69,298,77,298,5),(48,12))
+ patch('SLABS',93438,(201,127,294,174),(32,12))
  bank.write(bytes(-bank.tell()%16))
  print('Material bank bytes',bank.tell())
  assert bank.tell()<=0x72800

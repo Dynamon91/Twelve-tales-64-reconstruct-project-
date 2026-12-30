@@ -420,6 +420,7 @@ static void fnBarn(SqView*v,Last*g,int timed){
 #endif
 #include "turn.h"
 #include "corner.h"
+#include "rafter.h"
 static void fnDraw(Last*g,Pixel*out,int timed){
  SqView view;SqView*v=&view;fnCamera(v,g,out,timed);
  switch(g->area){
@@ -429,7 +430,7 @@ static void fnDraw(Last*g,Pixel*out,int timed){
   case FZ_BRIDGE:fnBridge(v,g);break;
   case FZ_SWIM:if(timed&&g->f>=91120)turnShot(v,g);else fnSwim(v,g);return;
   case FZ_PAD:fnBarnYard(v,g);break;
-  case FZ_ROOM:if(timed&&g->f>=92780&&g->f<92938)cornerShot(v,g);else fnBarn(v,g,timed);break;
+  case FZ_ROOM:if(timed&&g->f>=93366&&g->f<93558)loftShot(v,g);else if(timed&&g->f>=92780&&g->f<92938)cornerShot(v,g);else fnBarn(v,g,timed);break;
   default:return;
  }
  if(g->area!=FZ_ROOM)fnPerson(v,g);

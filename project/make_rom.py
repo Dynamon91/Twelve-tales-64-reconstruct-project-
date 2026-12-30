@@ -12,4 +12,4 @@ put(0x40000,Path('lower.bin').read_bytes(),0xc0000)
 a=Path('packed.bin').read_bytes()
 assert len(a)<=0x3f00000
 put(1<<20,a,63<<20)
-Path('Twelve-Tales-N64-41.z64').write_bytes(r)
+Path('Twelve-Tales-N64-42.z64').write_bytes(r)

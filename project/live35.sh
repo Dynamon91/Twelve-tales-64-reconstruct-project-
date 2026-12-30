@@ -3,7 +3,7 @@ set -eo pipefail
 D=/tmp/mupen64plus-core-master
 export LD_LIBRARY_PATH=$D/projects/unix
 gcc vi_capture.c -I"$D/src/api" -L"$LD_LIBRARY_PATH" -l:libmupen64plus.so.2 -o /tmp/check
-rom=Twelve-Tales-N64-41.z64
+rom=Twelve-Tales-N64-42.z64
 # C-down + A + Start, forward, jump, sideways, back, reset and return.
 python3 - <<'PY'
 import struct

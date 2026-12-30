@@ -1,0 +1,1 @@
+192 interpolated barn poses passed full framebuffer coverage checks
