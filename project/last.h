@@ -353,6 +353,7 @@ static void fnBarn(SqView*v,Last*g,int timed){
  int order[6],depth[6],n=0;
  for(int k=0;k<6;k++){
   if(g->broken&(1<<k))continue;
+  if(timed&&k==1&&f>=92938)continue; // outside this shot after the pan
   if(timed&&f>=93646&&f<93661&&k==2)continue;
   if(k==5&&g->z< -172&&v->cs>0)continue;
   int Z=sqZ(v,fnCrate[k][0],fnCrate[k][1]);
@@ -399,7 +400,7 @@ static void fnBarn(SqView*v,Last*g,int timed){
   glBand(&r,-13,15,4,5,28,1,FN_BEAM,31);
   if(j<5)brookSprite(c,X,age*2,Z,GL_DUST,40,32,52-age,0);
  }
- if((g->broken&15)==15){
+ if(timed?f>=93920:(g->broken&15)==15){
   int age=timed?f-93920:g->special;
   // The box rises after the fragments. UVs follow the two photographed faces.
   if(age<7)return;
@@ -418,6 +419,7 @@ static void fnBarn(SqView*v,Last*g,int timed){
 #include "turn_track.h"
 #endif
 #include "turn.h"
+#include "corner.h"
 static void fnDraw(Last*g,Pixel*out,int timed){
  SqView view;SqView*v=&view;fnCamera(v,g,out,timed);
  switch(g->area){
@@ -427,7 +429,7 @@ static void fnDraw(Last*g,Pixel*out,int timed){
   case FZ_BRIDGE:fnBridge(v,g);break;
   case FZ_SWIM:if(timed&&g->f>=91120)turnShot(v,g);else fnSwim(v,g);return;
   case FZ_PAD:fnBarnYard(v,g);break;
-  case FZ_ROOM:fnBarn(v,g,timed);break;
+  case FZ_ROOM:if(timed&&g->f>=92780&&g->f<92938)cornerShot(v,g);else fnBarn(v,g,timed);break;
   default:return;
  }
  if(g->area!=FZ_ROOM)fnPerson(v,g);

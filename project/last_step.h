@@ -151,7 +151,6 @@ static void fnTimeline(Last*g){
   for(unsigned i=0;i<sizeof(spl)/sizeof(spl[0]);i++)if(f>=spl[i]&&f<spl[i]+18)w->splash=18+spl[i]-f;
  }
  if(f==92704)fnBreak(g,0);
- if(f==92906)fnBreak(g,1);
  if(f==93661)fnBreak(g,2);
  if(f==93920)fnBreak(g,3);
  g->bee=f>=89529&&f<89618;

@@ -1,0 +1,16 @@
+8157 ticks, 1844 views and three timed crate breaks. Last source frame 95944
+1120 extra live render checks passed
+area=1 x=0 z=0 h=0 f=88386 crates=0
+area=2 x=0 z=0 h=0 f=88988 crates=0
+area=3 x=0 z=0 h=0 f=89769 crates=0
+area=4 x=-217 z=-368 h=-10 f=90475 crates=0
+area=5 x=0 z=0 h=0 f=90535 crates=0
+area=6 x=0 z=-364 h=0 f=92119 crates=0
+area=6 x=-160 z=-237 h=0 f=92225 crates=8
+area=6 x=80 z=0 h=0 f=92354 crates=9
+area=6 x=210 z=45 h=0 f=92410 crates=13
+area=6 x=215 z=175 h=0 f=93937 crates=15
+area=6 x=140 z=-1 h=91 f=92261 crates=0
+Live traversal, door refusal, hive collision, swimming, beach, bounce, grate, barn, spin, climb, aerial break, book and end passed
+Stationary spin beside first crate passed
+60000 additional mixed input ticks passed

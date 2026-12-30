@@ -6,13 +6,13 @@ This independent preservation project studies how *Twelve Tales: Conker 64* look
 
 The project has two ways to explore a scene. **Live play** lets you test movement, collisions and possible routes with a controller. **Timed replay** follows the recorded actions so you can compare camera angles, animation and event timing against the same source frames.
 
-[Build instructions](#build-and-verify) · [Controller guide](#controller-guide) · [Development checklist](project/N64-39-checklist.md) · [Technical notes](project/README.md)
+[Build instructions](#build-and-verify) · [Controller guide](#controller-guide) · [Development checklist](project/N64-40-checklist.md) · [Technical notes](project/README.md)
 
 ## Current status
 
-The latest revision restores the first crate impact flash and adjusts the camera around the jump and landing in the barn. See the [paired measurements](project/impact_changes.csv) and [reproduction notes](project/N64-39-checklist.md).
+The latest revision rebuilds the barn corner and corrects the landing beside the intact crate at frame 92,906. See the [paired measurements](project/corner_changes.csv) and [reproduction notes](project/N64-40-checklist.md).
 
-**Build 39** is a playable research prototype. Work on the first recording has reached its last frame, partway through a restart. The recording leaves parts of the world, progression and game rules unresolved.
+**Build 40** is a playable research prototype. Work on the first recording has reached its last frame, partway through a restart. The recording leaves parts of the world, progression and game rules unresolved.
 
 | Area | Current implementation |
 | --- | --- |
@@ -25,7 +25,7 @@ The latest revision restores the first crate impact flash and adjusts the camera
 
 Each scene starts with visible landmarks and a sequence of recorded actions. The project tracks source frames, estimates positions and camera angles, then tests whether the resulting geometry supports those actions in live play. The [geometry notes](project/geometry_references.csv) distinguish observed landmarks from open questions.
 
-For example, the player approaches a door marked with a target and then turns away. The prototype keeps that door closed. Later, the footage shows a blue door opening into the barn, which provides evidence for a playable connection. The four crate breaks inside the barn are visible, but their exact role in unlocking the gift is still an estimate.
+For example, the player approaches a door marked with a target and then turns away. The prototype keeps that door closed. Later, the footage shows a blue door opening into the barn, which provides evidence for a playable connection. At frame 92,906 the lower crate remains visible after the landing. The replay now tracks three breaks and cues the gift separately. The four-crate rule in live play remains a hypothesis.
 
 The last section spans frames **87,788–95,944** of the first recording. Its [event log](project/last_events.csv) tracks 54 visual cues. The [scene comparison](project/last_report.csv) measures image differences separately from timing. A replay can reach a cue on time while the geometry or animation still needs correction.
 
@@ -47,10 +47,10 @@ sha256sum -c SHA256SUMS
 sh test35.sh
 ```
 
-The build produces `project/Twelve-Tales-N64-39.z64`, a **64 MiB big-endian NTSC** cartridge image. The [checksum manifest](project/SHA256SUMS) covers the cartridge, compiled program and data banks. The reference cartridge SHA-256 is
+The build produces `project/Twelve-Tales-N64-40.z64`, a **64 MiB big-endian NTSC** cartridge image. The [checksum manifest](project/SHA256SUMS) covers the cartridge, compiled program and data banks. The reference cartridge SHA-256 is
 
 ```text
-93122cec2efed85b0a017ed88c284a62fb7ce6d0ceaa6902ea03503c67dab595
+99aad82ee9feff0cc7591aa6ffe4cbd26790946ee1bce6fc3ae65a95dc19d6cf
 ```
 
 See the [technical notes](project/README.md#emulator-verification-and-capture) for the emulator configuration and separate replay tests.

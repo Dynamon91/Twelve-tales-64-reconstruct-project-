@@ -30,14 +30,14 @@ source_frame,recording_seconds,relative_seconds,visual_cue,review,status
 92148,3685.92,174.4,Inside,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
 92343,3693.72,182.2,Crates,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
 92616,3704.64,193.12,First landing,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
-92704,3708.16,196.64,Crate break 1,Compare breaking timber,Pending isolation and human voice exclusion
-92906,3716.24,204.72,Crate break 2,Compare breaking timber,Pending isolation and human voice exclusion
+92704,3708.16,196.64,Crate 1 breaks,Compare breaking timber,Pending isolation and human voice exclusion
+92906,3716.24,204.72,Landing by intact crate,Review landing and bouncing pumpkin,Pending isolation and human voice exclusion
 93201,3728.04,216.52,Pumpkin,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
 93318,3732.72,221.2,Rafters,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
-93661,3746.44,234.92,Crate break 3,Compare breaking timber,Pending isolation and human voice exclusion
+93661,3746.44,234.92,Crate 3 breaks,Compare breaking timber,Pending isolation and human voice exclusion
 93747,3749.88,238.36,Contact,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
 93906,3756.24,244.72,Beam,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
-93920,3756.8,245.28,Crate break 4,Compare breaking timber and gift sound,Pending isolation and human voice exclusion
+93920,3756.8,245.28,Crate 4 breaks,Compare breaking timber and gift sound,Pending isolation and human voice exclusion
 93942,3757.68,246.16,Present,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
 93984,3759.36,247.84,Flash,Compare to earlier gift sequence,Pending isolation and human voice exclusion
 94008,3760.32,248.8,Barn page,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion

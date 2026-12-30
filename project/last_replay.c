@@ -50,15 +50,16 @@ int main(int argc,char**argv){
   if(a)for(int j=0;j<1+(f==next);j++)
    fprintf(j?a:b,"%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n",f,g.area,g.x,g.z,g.h,g.face,g.yaw,g.broken,g.bee,g.spin,f==next);
   if(f==next||argc>1)display(&g,out,1);
+  if(f>=92906)assert(!(g.broken&2));
   if(f==next){
    if(a)assert(fwrite(out,2,57600,stdout)==57600);
    n++;next=fnNext(f);assert(next>f);
   }
   fnStep(&g,0,0,0,0,1);
  }
- assert(g.done&&g.broken==15&&g.f==FN_END&&next==FN_END+1);
+ assert(g.done&&g.broken==13&&g.f==FN_END&&next==FN_END+1);
  if(a){fclose(a);fclose(b);}
- fprintf(stderr,"8157 ticks, %d views and four timed crate events. Last source frame %d\n",n,g.f);
+ fprintf(stderr,"8157 ticks, %d views and three timed crate breaks. Last source frame %d\n",n,g.f);
  if(argc>1){
   unsigned seed=35;
   for(int i=0;i<7;i++){
