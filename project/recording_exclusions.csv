@@ -1,0 +1,6 @@
+first,last,frame_count,evidence,reconstruction_rule
+95049,95764,716,Frozen page with four numerical fields,Suppress numerical display and reconstruct the page hold from clean artwork when the book is built
+95765,95765,1,Partially lost frame still showing numerical fields,Suppress damaged image and start black here
+95766,95801,36,Black interval,Keep elapsed time pending transition review
+95802,95803,2,Static and damaged picture,Suppress both pictures and extend black through the dropout
+95804,95944,141,N64 mark and sparkles followed by wrapped present,Keep restart independent of preceding gameplay and stop at the recording boundary

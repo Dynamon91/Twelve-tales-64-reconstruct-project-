@@ -1,0 +1,8 @@
+[STREAM]
+codec_type=video
+width=960
+height=540
+avg_frame_rate=25/1
+duration=38.720000
+nb_frames=968
+[/STREAM]

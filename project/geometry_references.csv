@@ -1,0 +1,96 @@
+subject,first_video_frames,visible_evidence,full_3d_work,unknowns
+Hilltop,29650 30000 30150,sign from opposing sides and flowers,align sign base and board tips across cameras,board thickness and hill profile
+Windmill,28235 28270 28750 30350 30500,porch and ramp with blades overhead,match door thresholds roof slope and path width,rear facade and interior
+Scarecrow,30800 31100 31300 32640 33300 34200,front back and three quarter poses,rig stem sleeve head and pumpkin cap,under clothing and pivots
+Practice field,31600 31800 32300 32640 33000 35000,tree river waterfall soil and banks,solve camera positions against fixed landmarks,distances outside frame
+Player,31000 31400 32640 32900 33900 35500,running jumping and turning,match tail arc foot contacts and strike timing,joint lengths and internal rig
+Pumpkins,32100 33880 34970 35000 35500,buried hopping and paired moving targets,model lobes stem mouth and fragments,back surface and collision radius
+Training reward,36000 36065 36140 36350 36500,box ribbon and lid opening,animate present opening and particles,hidden mechanism
+Book,36175 36580 36675,turning pages and objective text,model bound pages and camera path,unseen pages
+Riverside carpet,37160 37310 37485 37540 37570,carpet border and cottage across stream,reconstruct slope water line and cottage roof,depth of the ford and carpet thickness
+Frog,39300 39350 39400 39450,head mouth limbs and leap,align crouch and landing to stone plinth,rear articulation and tongue
+Stone course,39480 39500 39530 39800 40115 40500,blocks rising from checkered route,solve turns riser heights carved bands and step depth,hidden sides and activation timing
+Hop To It,40610 40650 40980 41130,box rainbow and changed book spread,match opening camera and page turn,unseen page backs
+Barn facade,43860 43900 43980 44080,thatch posts blue double doors and paved threshold,align lintel and post bases across views,door swing and entrance dimensions
+Green guard,43900 43940 43980 44020,front view and green pickup after contact,trace silhouette and measure height against door,attack rules and healing amount
+Barn interior,44135 44191 44220 44700,opposing cage crates acorns and beam,align floor corners with door and cage,roof route and connection to earlier crate room
+Shutter walkway,44940 44990 45040 45090 46180,crate left of cage and shutter over planks,match shutter hinges corner posts and crate height,orientation of camera turn
+Rafter circuit,45140 45240 45340 45440 45540 45670 45772 45942 46100,narrow end beam raised box and acorns on planks,solve both runs using crossbeam joints and roof slope,exact spacing drop locations and pickup count
+Cage roof,46450 46500 46690 46725 46800 46825,purple bars occupant and landings with no visible release,measure roof plane against post and right wall,mechanism and prisoner identity
+Barn pumpkin,46978 47003 47023 47031 47086 47300 47345,wood fragments then jumping pumpkin and changing acorn indicator,register camera rotation before break and compare crate corners,exact crate position stomp input hit intervals and damage
+Barn recording boundary,47480 47570 48022,acorn collection then character by side wall and crate,retain wall pose for later comparison,no in-world exit shown before recording cut
+Berri arrival,50628 50664 50710 50782 50926,stone bridge windmill sign and flowers,align sign arms and bridge approach with previous hill,world adjacency and camera path
+Berri hillside,51358 51406 51442 51518 51613 51790,blue doors wall flowers and stream,solve relative door width and fence angles from both runs,route back to Conker and Zookie action
+Berri stream,52414 52438 52486 52510 52534 52558,purple mat between banks and orange ground ahead,measure mat corners across approach and exit,depth of stream and jump trajectory
+Berri training,52684 52725 53040 53224 53308 53346,scarecrow planted rows pumpkin waterfall and windmill,register scarecrow base and waterfall relative to stream,relationship to earlier practice field
+Training trunk,54526 55690 56355 56690,eye and branch visible near crops,align base and branch across views,attack range and length
+Purple companion,56565 56690 56730 56815,near Berri beside trunk,match rotations and relative scale,identity and pathfinding
+Berri roof,59258 59362 59436 59564 59662,Raised ridge with sloped thatch and acorn,project three roof planes and constrain movement to crest,scale pitch ends and surrounding buildings
+Tree by blue door,57870 58298 58490 59226,protruding nose and striped wall,match spin center to tree and roof edge,identity relative to earlier swing tree
+Hilltop sign,60390 60448 60462,BARN GATE LAKE and partial green lettering seen at different angles,verify camera orientation and align arrows to paths,unverified destinations
+Windmill path,60568 60610 60648 60686 60752,stone bridge with low sides and sunflowers around green door,inclined plane with constrained edges and projected facade,bridge length grade and mill interior
+Waterfall bank,60789 60808 60839,mill at left and waterfall beyond grass,match camera turn and shoreline,route to pool
+Pool approach,60950 60972 61126,stone path over water with floating gift and rafts on left,projected walkable strip and two raft cutouts,exact path width and link to windmill
+Water entry,61170 61216 61233 61336,jump to right and surface ripples,local edge test and two prompts,depth and jump timing
+Below waterfall,61528 61576 61600 61968 62017,striped fish and gold fish near turquoise columns,scrolling backdrop and three moving fish,depth and chase route
+Pursuit,62128 62164 62385 62580 62630,gold and striped fish near the red fish and bubbles,swim distance and timing gates,fish path and exact speed
+Column bed,62700 62745 62780,blue formations planted in sloping bottom,projected plane with eight staggered cutouts,local spacing and slope
+Shore,62910 62985 63015 63060 63120,Berri leaves water below flowers and a vertical trail of objects,reference only,link to the walkable bank
+Shore jump,62985 63015 63050,yellow bank with grass above water and flower patch,slanted waterline and local jump landing,global orientation and bank height
+Stream,63076 63099 63220,shallow blue channel below pale slope,projected ground with narrow water strip,stream depth and width
+Energy pickup,63099 63111 63125 63144 63160,three acorns then flash then two and green indicator,lowest acorn collected once with brief indicator,upper acorn access and exact energy value
+Return,63220 63260 63340,turn through stream toward flowers then water beside masonry,walkable return to flowers,no assumed link to earlier stone causeway
+Shore turn,63335 63360 63385,Berri facing away from masonry and water,leave structures unconnected,relationship to earlier causeway
+Scarecrow approach,63410 63485 63535 63560,windmill left and birds lifting from scarecrow,projected grass and birds with scarecrow ahead,exact path and camera
+Lesson 2,63735 63840 63910 64015,scarecrow turns toward camera with three instructions,local camera reversal and timed prompts,exact C button direction and pose timing
+Pumpkin ground,64341 64663 64943 64983 65545 65570,raised pumpkin then stomped flat with windmill behind,alternating targets and timed squash,number of required hits and target sequence
+Wooden face,66015 66085 66155,tree with eyes and projecting nose left of moving soil,isolated training patch with projected ground,no interior established
+Companion,66260 66295 66330 66440,purple companion appears near Berri then stomp caption,call and paired action,button and trigger unknown
+Winged creature,66490 66510 66540 66580,impact followed by airborne winged figure and protest,proximity reaction,exact speaker and contact unresolved
+Departure,66740 66820 66900 67060,companion follows toward orange field and channel,local follow only,exit coordinates pending
+Channel approach,67152 67568 67600 68144,orange ground right and grassy slope left facing grille with sign on dirt,fit channel sides and gate from multiple views,distances and sign text
+Grille,67664 67712 67728 67888,red shape behind metal bars and acorn over water,model bars separately and recover depth,identity and acorn interaction
+Opposite bank,68234 68294 68354 68444,water crossing to dotted grass and striped wall,align slope to wall using camera turn,wall position and route beyond
+Grass and wall,68444 68556 68612 68722 68752,striped wall to right and channel to left at departure,projected wall with stone coping and upright post,wall length and viewing angle provisional
+Stream entry,68764 68784 68812 68876,companions enter stream beside windmill and turn toward tunnel,variable elevation banks and moving water,windmill and hills are distant image samples
+Stone bridge,68912 68944 68968 68974 68984,masonry around opening and acorn glint,faceted vault with solid piers and local flash,depth measured in estimated game units
+Wood footbridge,69032 69060 69116 69136 69148 69156,low wooden deck over water and unclaimed acorn,plank front and underside above sloping channel,no upper path inferred
+Meadow bend,69204 69252 69276 69300 69332,sloping rock right and small flowers on opposite lawn,channel bends to right while Berri exits left,exact curve and depth uncertain
+Waterfall edge,69344 69364 69380,waterfall behind broad shallow water and stonework,backdrop beyond bank,connection to previous pool uncertain
+Waterfall revisit,69381 69409 69437 69451,waterfall behind pool and blue fish near sloping lawn,shallow entry and near grassy bank,possible match to earlier pool is unresolved
+Raft side,69496 69521 69567 69631,view pans around Berri with acorn raft and purple companion,near bank with lateral companion movement,raft distance and actual camera direction uncertain
+Under bridge,69745 69799 69829 69876 69893,openings seen above water with submerged masonry,underwater sloped bed with solid piers and a traversable span,bridge dimensions estimated
+Shoal,69925 70021 70053 70085 70117 70277,red fish striped fish gold fish bubbles and groups of blue columns,faceted columns and moving fish,layout and number of columns not established
+Sandy exit,70363 70379 70459 70486 70519 70543,tufts along a sand slope above shallows leading to green grass,walkable sandy slope and three jumps,orientation relative to windmill pending
+After the beach,70577 70596 70620 70642 70686,bright cliff and rotating view past a mill and barn,to the left of the local crop field in the review camera,absolute map orientation and relation to earlier barn unknown
+Crop field,70715 70732 70796 70838,flying yellow creature passes a forked stump and rows of shoots,solid trunk and gourds in the local soil patch,exact depth and row count inferred
+Jump attack post,70868 70898 70925 70995,side and front views of pumpkin head and flared purple coat on wooden post,rigid 3D assembly with tapered cross sections,back surfaces and motion pivot not established
+Scarecrow flip,71166 71178 71184 71284 71292,two attack poses followed by inverted post and airborne return,short forward rotation plus vertical travel,button direction and hit radius uncertain
+Pause,71314 71394 71495 71496,book with a sepia image and glove followed by a fresh logo,interactive menu from 30 recorded samples,book picture is fixed to this recording
+Return to title,71545 71685 71882 72045 72119 72161,logo and sparkles then green pursuit followed by candle,registered intro with eighteen replacement pictures,complete movement between samples
+Book choice,72277 72340 72378 72390,glove chooses Conker on the left and page turns white,selection branches to Conker or the previous Berri episode,original button bindings and right branch timing
+Bridge approach,72501 72540 72583 72610 72638,stone path curves from bridge toward hill and sign to left of mill,recorded camera path in indexed pictures,terrain beyond visible edges
+Hill front,72668 72674 72710 72742 72781 72804 72819,sign behind seated Conker and thatch at left,projected slope and sign plus cutout poses,front and side camera angle in absolute world space
+Hill reverse,72829 72840 72895 72941 73048 73116,windmill and moving guide with path to the right,turning four-sail assembly on a tapered tower,blade speed tower depth and true scale
+Earlier sign comparison,29650 30000 30150 30350 72840 73165 73176,both views show sign flowers path and mill near water,candidate repeated region only,no automatic join or new unlock
+Book labels,94810 94925,Windmill Glade with Barn Busters plus Way Of The Furry Fist and Swim Hungry Fishy and Hop To It,recorded spellings for future menu work,menu text cannot locate every entrance
+Crossing,73176 73291 73489,sign and stream before scarecrow,local field with projected ground and tower,unseen rear terrain and true scale
+Teacher,73489 73524 73566 73621,alternating views of scarecrow and Conker,articulated figures on field,arm angles distances and absolute camera positions
+Training,74142 74990 75694 76318 76536 76574,ground and raised pumpkins followed by moving targets,local hit volumes and projected target meshes,exact heights and motion curves
+Crate and reward,76806 76889 77178 77270 77307,ammunition and blue gift by teacher,breakable object and five individually tracked pickups,crate coordinates and effect depth
+Desk and blue present,77308 77464 77573 77679,repeated reward poses and similar camera cuts,matched sampled records from the first upload,full geometry of the desk and hidden sides of the gift
+Furry Fist illustration,77723 77932 78145 78192 78216,glove reveals color and scene fills screen,sampled page and masked glove,hand joints and page depth
+Return to teacher,78216 78258 78471 78534,river island and scarecrow with waterfall and trunk,local field with character rigs and camera turns,world distance to previous visit
+Meadow and walkway,79063 79155 79213 79283 79331,field leads through butterflies to raised paving,modeled approach and pier,exact turn angle and off-camera banks
+Fish and gift,79353 79364 79366 79398 79481,gift disappears with fish across bridge,depth-profiled leap and dialogue pose,no direct evidence of a restored gift here
+First dive and pursuit,79559 79600 79729 80040 80349 80597 80633,coral shoal and pier underside,depth controls and collision faces,fish path behind camera and later objective
+Waterline and arch,80634 80756 80892 82054 82357,arch opening and overhanging acorn rotate past the swimmer,bridge corner and underwater pillars in local coordinates,depth of the arch and pickup interaction
+Three rafts,82861 83059 83146 85593 85744 85849,three separate floating platforms on the approach to stone,independent vertical motion and contact surfaces,exact distances and bob period
+Terrace,85918 85980 86070 86220 86290,low step then higher paving with waterfall and another acorn,projected two-level stone structure,orientation to the surrounding shore and exact dimensions
+Windmill shore,86629 87103 87410 87589 87733 87787,sand reeds and tower beyond the bay,beach landing and rising grass surface,precise path to the building and offscreen terrain
+Windmill turn,87788 87855 87920 88184 88360,buildings and trunk before the sign,estimate depth using repeated trunks and board,relative orientation to earlier visit
+Target door,88536 88624 88712 88844,stone approach then withdrawal,projected timber and stone passage with solid stop,behind the door is unseen
+Hive,89152 89328 89540 89680,bees above a patch by a stream,local obstacle and flight path,exact size and flight parameters
+Waterfall,89856 89972 90084 90276 91140,bridge rafts and return to land,check terrace dimensions against previous visit,absolute bridge orientation
+Night route,91332 91498 91572 91796 92064 92097,bounce before barred passage then door,block bars and use blue door,off-camera connection to the approach
+Barn interior,92148 92343 92616 92704 92906 93201 93318 93661 93920 93942,crate faces barred wall and ceiling,solve projection and crate locations from multiple views,exact contents and trigger for each crate

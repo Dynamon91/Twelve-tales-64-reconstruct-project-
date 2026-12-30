@@ -1,0 +1,4 @@
+Raft shortcut, controller movement, reset and return to gallery passed
+Water shortcut, dive controls, reset and return to gallery passed
+All 939 previous gift and pier views and first 24 pictures of the connected lake replay matched
+Last pier picture at VI 8051 and waterline at VI 8053 gap 2

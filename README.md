@@ -29,13 +29,14 @@ The last section spans frames **87,788–95,944** of the first recording. Its [e
 
 ## Build and verify
 
-The [project directory](project/) contains the C and MIPS assembly source, build scripts, prepared asset banks, test programs and verification records. The included inputs are sufficient to build the cartridge without the source videos.
+The [project directory](project/) contains the C and MIPS assembly source, build scripts, prepared asset banks, test programs and verification records. The three largest data banks are stored as lossless XZ files in [banks/](banks/). The [restore script](restore_banks.py) expands them into the project directory and verifies their SHA-256 checksums. The source videos are unnecessary for a standard build.
 
 Use Linux with a big-endian MIPS cross-compiler, GNU binutils, Python 3, NumPy, the LZ4 shared library, `flock` and `sha256sum`. The reference build uses `mips-linux-gnu-gcc-14` and `mips-linux-gnu-objcopy`. The host tests also require GCC with AddressSanitizer and UndefinedBehaviorSanitizer.
 
-From the repository root, run the following commands.
+Run these commands from the repository root. You can repeat the restore step safely. It checks existing data and stops if it finds local changes.
 
 ```sh
+python3 restore_banks.py
 cd project
 sh build.sh
 python3 check_rom.py

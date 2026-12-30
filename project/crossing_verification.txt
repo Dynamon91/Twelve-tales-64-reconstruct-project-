@@ -1,0 +1,3 @@
+939 display buffers match host rendering in sequence
+First and last change 58 8038 distinct consecutive views 896
+Worst display deviation in ms 6.67 mean absolute 4.055

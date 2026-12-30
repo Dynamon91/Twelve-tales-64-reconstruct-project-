@@ -1,0 +1,13 @@
+visual_cue,reference_frame,reference_seconds_from_start,state_vi,next_changed_display_vi,display_seconds_from_start,estimated_delta_seconds
+Enter tilled soil,70784,8.28,544,548,8.35,0.07
+First jump,70873,11.84,757,762,11.917,0.077
+Land behind the post,70893,12.64,805,810,12.717,0.077
+Second jump,70926,13.96,880,885,13.967,0.007
+Land facing back,70945,14.72,924,929,14.7,-0.02
+Lesson 3 title,70971,15.76,984,989,15.7,-0.06
+Button prompt,71034,18.28,1139,1144,18.283,0.003
+Hit him if you can,71135,22.32,1384,1389,22.367,0.047
+First attack,71165,23.52,1454,1459,23.533,0.013
+Second attack,71275,27.92,1719,1724,27.95,0.03
+Pause transition,71314,29.48,1814,1816,29.483,0.003
+Return logo,71496,36.76,,2252,36.75,-0.01

@@ -1,0 +1,1 @@
+Left, right, left 10 30 40 total 203

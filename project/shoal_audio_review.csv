@@ -1,0 +1,30 @@
+source_frame,recording_seconds,relative_seconds,visual_cue,review,status
+80634,3225.36,0.0,Waterline,Commentary and music over the surface view,Pending isolation and human voice exclusion
+80756,3230.24,4.88,First jump,Water sound near takeoff around 80745. A second short noise may be external,Pending isolation and human voice exclusion
+80946,3237.84,12.48,Underwater,Bubbling and softer instrumental background,Pending isolation and human voice exclusion
+81511,3260.44,35.08,Taunt,Bubbles under the speech balloon. No confirmed separate fish sound,Pending isolation and human voice exclusion
+82070,3282.8,57.44,Arch,Listen through 82125 for repeated bubbling followed by a water sound,Pending isolation and human voice exclusion
+82647,3305.88,80.52,Dive,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+82793,3311.72,86.36,Approach,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+82861,3314.44,89.08,Hold raft 1,Water sound begins just before the grip. Birdlike calls follow,Pending isolation and human voice exclusion
+82904,3316.16,90.8,Pull up,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+83059,3322.36,97.0,Hold raft 2,Music and commentary overlap. No isolated grip sound yet,Pending isolation and human voice exclusion
+83152,3326.08,100.72,First acorn,A short high sound is near this interval. Verify pickup association,Pending isolation and human voice exclusion
+83205,3328.2,102.84,Miss raft 3,Bubbling and a change of background level,Pending isolation and human voice exclusion
+83512,3340.48,115.12,Fish returns,Commentary covers parts of the dialogue. No confirmed fish sound,Pending isolation and human voice exclusion
+84429,3377.16,151.8,Remount,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+84698,3387.92,162.56,Miss raft 2,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+85453,3418.12,192.76,Final remount,Water sound near 85421 and birdlike sound close to landing. Exclude click around 85430,Pending isolation and human voice exclusion
+85593,3423.72,198.36,Hold raft 2 again,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+85744,3429.76,204.4,Hold raft 3,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+85825,3433.0,207.64,Climb raft 3,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+85918,3436.72,211.36,Stone step,Short high calls near the jumps. Verify their exact source,Pending isolation and human voice exclusion
+85980,3439.2,213.84,High ledge,High calls overlap birds and music,Pending isolation and human voice exclusion
+86058,3442.32,216.96,Second acorn,Verify whether a pickup sound survives the commentary,Pending isolation and human voice exclusion
+86337,3453.48,228.12,Leave terrace,Background becomes quieter. Speech overlaps the return to water,Pending isolation and human voice exclusion
+86401,3456.04,230.68,Dive,Submerged instrumental background and commentary,Pending isolation and human voice exclusion
+87103,3484.12,258.76,Dusk,Speech and water sounds mask the change in lighting,Pending isolation and human voice exclusion
+87589,3503.56,278.2,First beach landing,Water sound repeats around 87565 before beach contact,Pending isolation and human voice exclusion
+87653,3506.12,280.76,Splash,Short water sound and overlapping commentary,Pending isolation and human voice exclusion
+87733,3509.32,283.96,Last landing,High call and subsequent speech at the bank,Pending isolation and human voice exclusion
+87787,3511.48,286.12,Hill,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion

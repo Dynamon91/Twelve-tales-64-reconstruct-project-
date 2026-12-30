@@ -1,0 +1,18 @@
+No version number in 'Core' config section. Setting defaults.
+No version number in 'CoreEvents' config section. Setting defaults.
+No video plugin attached.  There will be no video output.
+No RSP plugin attached.  The video output will be corrupted.
+No audio plugin attached.  There will be no sound output.
+No input plugin attached.  You won't be able to control the game.
+Unknown CIC type (000000AB791D14E6)! using CIC 6102.
+audio buffer change at VI 0
+audio buffer change at VI 2
+audio buffer change at VI 4
+audio buffer change at VI 7
+audio buffer change at VI 9
+audio buffer change at VI 12
+audio buffer change at VI 14
+audio buffer change at VI 16
+audio buffer change at VI 19
+audio buffer change at VI 21
+audio buffer change at VI 24

@@ -1,0 +1,19 @@
+field 972800 bytes match RDRAM
+shore 132160 bytes match RDRAM
+field 972800 bytes match RDRAM
+stomp 207968 bytes match RDRAM
+field 972800 bytes match RDRAM
+duo 134016 bytes match RDRAM
+field 972800 bytes match RDRAM
+canal 150208 bytes match RDRAM
+field 972800 bytes match RDRAM
+brook 233760 bytes match RDRAM
+field 972800 bytes match RDRAM
+basin 239104 bytes match RDRAM
+field 972800 bytes match RDRAM
+lesson3 228220 bytes match RDRAM
+Observed framebuffer switches 628 and queued PCM blocks 575
+Opening pictures and PCM buffers match 500/500
+50 stills, wrap and reverse passed
+Restart passed
+unique 61 of 61 total 2601

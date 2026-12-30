@@ -1,0 +1,6 @@
+/tmp/fieldframes 1317 [135]
+All 510 records match
+/tmp/vi.bin 2340 [248 249 250]
+Last VI 1473 Duration 20.433333333333334
+/tmp/audio8 521 [11]
+All 510 records match

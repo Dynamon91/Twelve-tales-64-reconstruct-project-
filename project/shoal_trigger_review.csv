@@ -1,0 +1,42 @@
+excerpt,audio_reference_frame,correlation,nearest_simulated_event,model_frame,model_deck,offset_ms,review_only
+water_pop,80745.412,0.5126,airborne,80745,0,16.48,mixed with music or effects
+bubbles,81017.678,0.3434,water,80909,0,4347.12,mixed with music or effects
+bubbles,82091.578,0.33,airborne,82123,0,-1256.88,mixed with music or effects
+bubbles,82106.0,1.0,airborne,82123,0,-680.0,mixed with music or effects
+water_pop,82116.111,0.3398,airborne,82123,0,-275.56,mixed with music or effects
+water_pop,82495.258,0.61,airborne,82533,0,-1509.68,mixed with music or effects
+water_pop,82548.764,0.3285,water,82562,0,-529.44,mixed with music or effects
+water_pop,82857.683,0.5542,hanging,82861,1,-132.68,mixed with music or effects
+high_call,83168.912,0.3704,airborne,83180,0,-443.52,mixed with music or effects
+bubbles,83318.283,0.3351,water,83205,0,4531.32,mixed with music or effects
+water_pop,83590.269,0.3429,dialogue changes,83606,0,-629.24,mixed with music or effects
+water_pop,83899.814,0.5717,airborne,83904,0,-167.44,mixed with music or effects
+birdlike,83922.614,0.4614,water,83933,0,-415.44,mixed with music or effects
+water_pop,83961.891,0.3267,airborne,83982,0,-804.36,mixed with music or effects
+water_pop,84314.494,0.5716,airborne,84322,0,-300.24,mixed with music or effects
+birdlike,84318.769,0.445,airborne,84322,0,-129.24,mixed with music or effects
+birdlike,84328.698,0.3773,airborne,84322,0,267.92,mixed with music or effects
+unidentified_click,84361.747,0.4522,water,84352,0,389.88,possible recording noise
+water_pop,84411.892,0.4028,pulling up,84412,1,-4.32,mixed with music or effects
+birdlike,84458.012,0.3718,feet down,84429,1,1160.48,mixed with music or effects
+birdlike,84571.219,0.6786,airborne,84669,0,-3911.24,mixed with music or effects
+water_pop,85071.742,0.3547,airborne,85080,0,-330.32,mixed with music or effects
+birdlike,85110.148,0.3941,water,85106,0,165.92,mixed with music or effects
+water_pop,85421.0,1.0,airborne,85424,0,-120.0,mixed with music or effects
+unidentified_click,85430.0,1.0,airborne,85424,0,240.0,possible recording noise
+birdlike,85454.0,1.0,feet down,85453,1,40.0,mixed with music or effects
+high_call,85714.045,0.399,airborne,85718,0,-158.2,mixed with music or effects
+high_call,85880.0,1.0,airborne,85892,0,-480.0,mixed with music or effects
+birdlike,85890.206,0.6921,airborne,85892,0,-71.76,mixed with music or effects
+high_call,85928.7,0.3327,feet down,85918,4,428.0,mixed with music or effects
+high_call,85965.067,0.4102,airborne,85958,0,282.68,mixed with music or effects
+high_call,85984.923,0.3531,hanging,85980,5,196.92,mixed with music or effects
+birdlike,86087.723,0.3987,pickup flag changes,86058,5,1188.92,mixed with music or effects
+birdlike,86671.088,0.4465,airborne,86773,0,-4076.48,mixed with music or effects
+birdlike,86684.255,0.3675,airborne,86773,0,-3549.8,mixed with music or effects
+water_pop,87176.697,0.3248,airborne,87176,0,27.88,mixed with music or effects
+unidentified_click,87192.889,0.3527,water,87204,0,-444.44,possible recording noise
+unidentified_click,87272.423,0.3328,water,87204,0,2736.92,possible recording noise
+bubbles,87325.853,0.3586,water,87204,0,4874.12,mixed with music or effects
+water_pop,87564.831,0.6046,airborne,87564,0,33.24,mixed with music or effects
+unidentified_click,87714.127,0.3661,airborne,87707,0,285.08,possible recording noise

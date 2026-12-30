@@ -1,0 +1,9 @@
+start_frame,end_frame,observation,implementation,unresolved
+46190,46310,drop from shutter walkway to lower room,existing fall transition,landing coordinates
+46450,46690,player approaches cage and reaches top,roof collision at 46 units,exact jump timing
+46700,46825,repeated jumps over purple bars with cage still visible,closed roof supports further jumps,opening condition unknown
+46870,47015,view shifts to crate and airborne attack,right crate selected for stomp,beam hides contact and camera rotates
+47019,47043,wood scatters while pumpkin appears near cage,sampled shard textures and pumpkin sprites,source of pumpkin inferred from timing
+47055,47390,acorn indicator changes during encounter,three damage states and temporary immunity,exact hit count and severity
+47435,48022,player moves toward crate then stands at wall,no level change,exit unknown
+48023,48023,external recording transition,excluded,no world adjacency inferred

@@ -1,0 +1,5 @@
+visual_cue,reference_frame,reference_seconds_from_start,state_vi,next_changed_display_vi,display_seconds_from_start,estimated_delta_seconds
+Water entry spray,68784,13.6,862,869,13.65,0.05
+Acorn sparkle,68974,21.2,1312,1321,21.183,-0.017
+Wooden bridge approach under deck,69140,27.84,1709,1718,27.8,-0.04
+Left bank exit,69300,34.24,2086,2094,34.067,-0.173

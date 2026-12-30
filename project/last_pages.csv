@@ -1,0 +1,291 @@
+frame,source,index
+93984,first recording,0
+93988,first recording,1
+93992,first recording,2
+93996,first recording,3
+94000,first recording,4
+94004,first recording,5
+94008,first recording,6
+94012,first recording,7
+94016,first recording,8
+94020,first recording,9
+94024,first recording,10
+94028,first recording,11
+94032,first recording,12
+94036,first recording,13
+94039,reward,56
+94041,reward,61
+94043,reward,63
+94045,reward,65
+94047,reward,65
+94049,reward,65
+94051,reward,67
+94053,reward,69
+94055,reward,72
+94057,reward,74
+94059,reward,75
+94061,reward,77
+94063,reward,80
+94065,reward,81
+94067,reward,84
+94069,reward,86
+94071,reward,88
+94073,reward,89
+94075,reward,91
+94077,reward,93
+94079,reward,95
+94081,reward,97
+94083,reward,99
+94085,reward,101
+94087,reward,103
+94089,reward,104
+94091,reward,106
+94093,reward,110
+94095,reward,111
+94097,reward,113
+94099,reward,115
+94101,reward,117
+94103,reward,119
+94105,reward,122
+94107,reward,123
+94109,reward,125
+94111,reward,127
+94113,reward,130
+94115,reward,132
+94117,reward,133
+94119,reward,136
+94121,reward,139
+94123,reward,140
+94125,reward,142
+94127,reward,144
+94129,reward,146
+94131,reward,148
+94133,reward,149
+94135,reward,152
+94137,reward,154
+94139,reward,156
+94141,reward,157
+94143,reward,160
+94145,reward,162
+94147,reward,163
+94149,reward,165
+94151,reward,168
+94153,reward,169
+94155,reward,172
+94157,reward,173
+94159,reward,175
+94161,reward,177
+94163,reward,180
+94165,reward,181
+94167,reward,184
+94169,reward,186
+94171,reward,188
+94173,reward,190
+94175,reward,191
+94177,reward,193
+94179,reward,195
+94181,reward,197
+94183,reward,199
+94185,reward,201
+94187,reward,202
+94189,reward,205
+94191,reward,207
+94193,reward,209
+94195,reward,211
+94197,reward,213
+94199,reward,215
+94201,reward,217
+94203,reward,220
+94205,reward,221
+94207,reward,224
+94209,reward,225
+94211,reward,228
+94213,reward,229
+94215,reward,232
+94217,reward,233
+94219,reward,236
+94221,reward,238
+94223,reward,240
+94225,reward,242
+94227,reward,244
+94229,reward,245
+94231,reward,248
+94233,reward,250
+94235,reward,252
+94237,reward,254
+94239,reward,255
+94241,reward,258
+94243,reward,259
+94245,reward,262
+94247,reward,263
+94249,reward,266
+94251,reward,267
+94253,reward,270
+94255,reward,272
+94257,reward,274
+94259,reward,276
+94261,reward,278
+94263,reward,279
+94265,reward,282
+94267,reward,283
+94269,reward,286
+94271,reward,288
+94273,reward,290
+94275,reward,292
+94277,reward,294
+94279,reward,296
+94281,reward,298
+94283,reward,299
+94285,reward,300
+94287,reward,304
+94289,reward,305
+94291,reward,308
+94293,reward,309
+94295,reward,312
+94297,reward,313
+94299,reward,316
+94301,reward,317
+94303,reward,320
+94305,reward,321
+94307,reward,324
+94309,reward,325
+94311,reward,328
+94313,reward,330
+94315,reward,332
+94317,reward,334
+94319,reward,336
+94321,reward,338
+94323,reward,340
+94325,reward,342
+94327,reward,344
+94329,reward,345
+94331,reward,348
+94333,reward,350
+94335,reward,351
+94337,reward,354
+94339,reward,355
+94341,reward,358
+94343,reward,359
+94345,reward,362
+94347,reward,363
+94349,reward,366
+94351,reward,367
+94353,reward,370
+94355,reward,371
+94357,reward,373
+94359,reward,375
+94361,reward,377
+94363,reward,379
+94365,reward,381
+94368,first recording,14
+94373,first recording,15
+94378,first recording,16
+94383,first recording,17
+94388,first recording,18
+94393,first recording,19
+94398,first recording,20
+94403,first recording,21
+94408,first recording,22
+94413,first recording,23
+94418,first recording,24
+94423,first recording,25
+94428,first recording,26
+94433,first recording,27
+94438,first recording,28
+94443,first recording,29
+94448,first recording,30
+94458,first recording,31
+94460,first recording,32
+94500,first recording,33
+94516,first recording,34
+94524,first recording,35
+94532,first recording,36
+94540,first recording,37
+94548,first recording,38
+94556,first recording,39
+94564,first recording,40
+94572,first recording,41
+94588,first recording,42
+94676,first recording,43
+94684,first recording,44
+94692,first recording,45
+94700,first recording,46
+94716,first recording,47
+94756,first recording,48
+94760,first recording,49
+94766,first recording,50
+94772,first recording,51
+94778,first recording,52
+94784,first recording,53
+94790,first recording,54
+94796,first recording,55
+94802,first recording,56
+94814,first recording,57
+94820,first recording,58
+94826,first recording,59
+94832,first recording,60
+94838,first recording,61
+94844,first recording,62
+94850,first recording,63
+94856,first recording,64
+94862,first recording,65
+94868,first recording,66
+94874,first recording,67
+94880,first recording,68
+94886,first recording,69
+94892,first recording,70
+94898,first recording,71
+94904,first recording,72
+94910,first recording,73
+94916,first recording,74
+94922,first recording,75
+94928,first recording,76
+94934,first recording,77
+94940,first recording,78
+94946,first recording,79
+94952,first recording,80
+94958,first recording,81
+94964,first recording,82
+94970,first recording,83
+94976,first recording,84
+94982,first recording,85
+94988,first recording,86
+94994,first recording,87
+94998,first recording,88
+95765,black,998
+95804,first recording,89
+95808,first recording,90
+95812,first recording,91
+95816,first recording,92
+95820,first recording,93
+95824,first recording,94
+95828,first recording,95
+95832,first recording,96
+95836,first recording,97
+95840,first recording,98
+95844,first recording,99
+95848,first recording,100
+95852,first recording,101
+95856,first recording,102
+95860,first recording,103
+95864,first recording,104
+95868,first recording,105
+95872,first recording,106
+95876,first recording,107
+95880,first recording,108
+95884,first recording,109
+95888,first recording,110
+95892,first recording,111
+95896,first recording,112
+95900,first recording,113
+95904,first recording,114
+95908,first recording,115
+95912,first recording,116
+95916,first recording,117
+95920,first recording,118
+95924,first recording,119
+95928,first recording,120
+95932,first recording,121
+95936,first recording,122
+95940,first recording,123
+95944,first recording,124

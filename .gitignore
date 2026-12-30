@@ -1,0 +1,40 @@
+# Build products. Keep the 4 KiB IPL3 boot loader and the source data banks.
+/project/.build.lock
+/project/player.elf
+/project/player.bin
+/project/packed.bin
+/project/lower.bin
+*.z64
+!/project/ipl3_compat.z64
+*.n64
+*.v64
+*.o
+__pycache__/
+*.pyc
+
+# Recording inputs and visual exports stay outside version control.
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.gif
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.rgb
+*.rgba
+*.wav
+*.zip
+*.7z
+*.bundle
+/project/native/
+/project/large/
+.DS_Store
+Thumbs.db
+
+# Reconstructed locally by restore_banks.py from the lossless XZ archives.
+/project/assets.bin
+/project/lesson.bin
+/project/reward.bin

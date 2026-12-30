@@ -1,0 +1,12 @@
+visual_cue,reference_frame,reference_seconds_from_start,state_vi,next_changed_display_vi,display_seconds_from_start,estimated_delta_seconds
+First splash,69397,0.64,83,87,0.667,0.027
+Return to near bank,69451,2.8,211,215,2.8,0.0
+Second splash,69640,10.36,666,670,10.383,0.023
+First underwater view,69686,12.2,774,779,12.2,0.0
+Resurface near bridge,69801,16.8,1054,1058,16.85,0.05
+Second underwater view,69876,19.8,1231,1236,19.817,0.017
+Resurface at sandy shore,70363,39.28,2403,2406,39.317,0.037
+First jump in shallows,70459,43.12,2631,2634,43.117,-0.003
+Second jump in shallows,70486,44.2,2697,2700,44.217,0.017
+Jump toward grass,70519,45.52,2778,2781,45.567,0.047
+Land on grass,70543,46.48,2832,2835,46.467,-0.013

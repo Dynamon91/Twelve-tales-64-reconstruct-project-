@@ -1,0 +1,15 @@
+first_recording_frames,visible_evidence,decision
+87788,Grass slope below windmill and building to the right,Resume from the end of the beach walk
+87915 88234,Tree by the crops followed by masonry near the water,Compare with earlier field coordinates before connecting
+88498 88747,Dark path with trees and stone then a close view of the target on a door,No entrance or destination inferred from the close-up
+89020 89431,Hillside then character beyond a bordered patch,Compare sign and nearby terrain
+89972 90285 90561 90822,Waterfall and stone paving followed by another swim and raft,Test against the same lake before assigning a separate area
+91139 91498 91818,Bank with steep slope then a purple pad and barred opening,Establish actual travel path before linking to interior
+92189 92486 92613 92704 93330,Wooden crates and barred enclosure under thatch then crate fragments,Rebuild the observed interactions in order
+93975 93984 94010,Blue and gold present then flash then illustrated book,Keep the Barn Busters title in the correct return
+94139 94248 94352 94367,Desk and present then a rainbow ending in white,Use ending_alignment only as a comparison
+94368 94434 94544 94751 94822,Return from white to Windmill Glade and Barn Busters with incoming glove,Keep distinct from the earlier training page
+94844 94901 94978 95008 95048,Turning to the training page then a partially turned leaf,Use last clean page for review of the hold
+95049 95765,Diagnostic display and damaged final image,Exclude the numbers and source damage
+95766 95801 95802 95803,Black followed by static,Hold black through the dropout
+95804 95944,Restart at logo and present with end of footage,Separate sequence with no invented ending

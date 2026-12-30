@@ -1,0 +1,10 @@
+scene,start,end,frames,mean_channel_error_of_255,peak_error_at_frame
+Crops and door,87788,89000,1213,47.681,88164
+Hive and bridge,89001,90172,1172,53.861,89956
+Second swim,90173,91218,1046,63.083,90884
+Bank to barn,91219,92129,911,54.696,92008
+Barn and crates,92130,93983,1854,70.942,92703
+Gift and rainbow,93984,94367,384,17.719,94248
+Book,94368,95048,681,12.53,94382
+Suppressed diagnostics and dropout,95049,95803,755,16.144,95803
+Restart,95804,95944,141,5.647,95807

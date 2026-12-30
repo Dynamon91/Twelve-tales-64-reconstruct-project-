@@ -1,0 +1,3 @@
+930 matching displays (73, 0) (1002, 160)
+192 unique frames
+All 192 tree frames matched in sequence, including loop.

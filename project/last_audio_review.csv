@@ -1,0 +1,55 @@
+source_frame,recording_seconds,relative_seconds,visual_cue,review,status
+87788,3511.52,0.0,Hill,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+87855,3514.2,2.68,Crops,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+87920,3516.8,5.28,Tree,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+88184,3527.36,15.84,Sunflowers,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+88360,3534.4,22.88,Signpost,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+88536,3541.44,29.92,Approach,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+88624,3544.96,33.44,Stone passage,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+88712,3548.48,36.96,Target door,Check impact and locked-door sound,Pending isolation and human voice exclusion
+88844,3553.76,42.24,Turn away,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+89152,3566.08,54.56,Hive,Check buzz against ambient bed,Pending isolation and human voice exclusion
+89328,3573.12,61.6,Circling bees,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+89540,3581.6,70.08,Flying visitor,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+89680,3587.2,75.68,Stream,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+89856,3594.24,82.72,Bridge,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+89972,3598.88,87.36,Falls,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+90084,3603.36,91.84,Rafts,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+90173,3606.92,95.4,Water entry,Compare splash with earlier lake,Pending isolation and human voice exclusion
+90276,3611.04,99.52,Submerged,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+90468,3618.72,107.2,Surface,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+90756,3630.24,118.72,Raft jump,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+91140,3645.6,134.08,Exit lake,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+91332,3653.28,141.76,Hill at night,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+91498,3659.92,148.4,Purple pad,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+91572,3662.88,151.36,Bounce,Separate pad sound from jump,Pending isolation and human voice exclusion
+91796,3671.84,160.32,Bars,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+92064,3682.56,171.04,Barn approach,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+92097,3683.88,172.36,Door opens,Check door noise,Pending isolation and human voice exclusion
+92116,3684.64,173.12,Black transition,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+92148,3685.92,174.4,Inside,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+92343,3693.72,182.2,Crates,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+92616,3704.64,193.12,First landing,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+92704,3708.16,196.64,Crate break 1,Compare breaking timber,Pending isolation and human voice exclusion
+92906,3716.24,204.72,Crate break 2,Compare breaking timber,Pending isolation and human voice exclusion
+93201,3728.04,216.52,Pumpkin,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+93318,3732.72,221.2,Rafters,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+93661,3746.44,234.92,Crate break 3,Compare breaking timber,Pending isolation and human voice exclusion
+93747,3749.88,238.36,Contact,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+93906,3756.24,244.72,Beam,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+93920,3756.8,245.28,Crate break 4,Compare breaking timber and gift sound,Pending isolation and human voice exclusion
+93942,3757.68,246.16,Present,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+93984,3759.36,247.84,Flash,Compare to earlier gift sequence,Pending isolation and human voice exclusion
+94008,3760.32,248.8,Barn page,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+94039,3761.56,250.04,Gift flight,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+94139,3765.56,254.04,Desk,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+94247,3769.88,258.36,Unwrapping,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+94351,3774.04,262.52,Rainbow,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+94368,3774.72,263.2,Return,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+94500,3780.0,268.48,Barn Busters,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+94820,3792.8,281.28,Glove,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+94898,3795.92,284.4,Practice,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+94998,3799.92,288.4,Clean hold,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+95765,3830.6,319.08,Black,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion
+95804,3832.16,320.64,Restart,Keep separate from preceding scene,Pending isolation and human voice exclusion
+95944,3837.76,326.24,Last recorded image,Review for a distinct cue against the mixed music and voices,Pending isolation and human voice exclusion

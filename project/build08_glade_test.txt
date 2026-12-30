@@ -1,0 +1,2 @@
+Windmill upper wall matches on 336 displays
+Book page exactly matches packed pixels on displays 661 to 718

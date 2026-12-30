@@ -1,0 +1,5 @@
+[STREAM]
+codec_type=video
+duration=165.280000
+nb_frames=4132
+[/STREAM]

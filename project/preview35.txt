@@ -1,0 +1,1 @@
+stream|codec_type=video|width=960|height=540|avg_frame_rate=25/1|duration=326.280000|nb_frames=8157

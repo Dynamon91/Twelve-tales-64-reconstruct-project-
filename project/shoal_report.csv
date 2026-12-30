@@ -1,0 +1,6 @@
+scene,start,end,frames,mean_channel_error_of_255,peak_error_at_frame
+Return and dive,80634,81589,956,55.933,80923
+Arch and approach,81590,82860,1271,58.965,82787
+First attempts,82861,85452,2592,72.842,83472
+Rafts and stone,85453,86336,884,80.775,85839
+Across the bay,86337,87787,1451,57.457,86605

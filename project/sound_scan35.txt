@@ -1,0 +1,14 @@
+water_pop 85421 4 possible repeats in final segment
+bubbles 82106 0 possible repeats in final segment
+high_call 85880 12 possible repeats in final segment
+birdlike 85454 4 possible repeats in final segment
+unidentified_click 85430 5 possible repeats in final segment
+door_contact 88710 0 possible repeats in final segment
+hive 89152 25 possible repeats in final segment
+water_entry 90171 100 possible repeats in final segment
+pad 91571 0 possible repeats in final segment
+door_open 92096 0 possible repeats in final segment
+crate_1 92703 2 possible repeats in final segment
+crate_2 92905 2 possible repeats in final segment
+crate_3 93660 2 possible repeats in final segment
+crate_4 93919 3 possible repeats in final segment

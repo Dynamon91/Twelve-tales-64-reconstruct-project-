@@ -1,0 +1,25 @@
+Emulator live route, movement, reset and exit to gallery passed
+All 803 returning intro and hill images matched, followed by glen entry
+50 of 50 matched including original opening [2256, 2258, 2261, 2263, 2266, 2268, 2270, 2273, 2275, 2278, 2280, 2282, 2285, 2287, 2290, 2292, 2294, 2297, 2299, 2302, 2304, 2306, 2309, 2311, 2314, 2316, 2318, 2321, 2323, 2326, 2328, 2330, 2333, 2335, 2338, 2340, 2342, 2345, 2347, 2350, 2352, 2354, 2357, 2359, 2362, 2364, 2366, 2369, 2371, 2374]
+Intervals 118
+Book right, left, B to gallery passed
+Right and A entered Berri’s earlier introduction, 160/160 matched, followed by field display
+field 972800 bytes match RDRAM
+shore 132160 bytes match RDRAM
+field 972800 bytes match RDRAM
+stomp 207968 bytes match RDRAM
+field 972800 bytes match RDRAM
+duo 134016 bytes match RDRAM
+field 972800 bytes match RDRAM
+canal 150208 bytes match RDRAM
+field 972800 bytes match RDRAM
+brook 233760 bytes match RDRAM
+field 972800 bytes match RDRAM
+basin 239104 bytes match RDRAM
+field 972800 bytes match RDRAM
+lesson3 228220 bytes match RDRAM
+Observed framebuffer switches 631 and queued PCM blocks 579
+Opening pictures and PCM buffers match 500/500
+50 stills, wrap and reverse passed
+Restart passed
+unique 61 of 61 total 2601

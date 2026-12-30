@@ -1,0 +1,2 @@
+reward 384 frames compared. Record range 0 383 mean absolute RGB error 12.9606
+assets 141 frames compared. Record range 7 117 mean absolute RGB error 13.3874

@@ -1,0 +1,11 @@
+audio buffer change at VI 0
+audio buffer change at VI 2
+audio buffer change at VI 4
+audio buffer change at VI 7
+audio buffer change at VI 9
+audio buffer change at VI 12
+audio buffer change at VI 14
+audio buffer change at VI 16
+audio buffer change at VI 19
+audio buffer change at VI 21
+audio buffer change at VI 24

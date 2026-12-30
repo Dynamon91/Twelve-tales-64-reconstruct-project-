@@ -1,0 +1,11 @@
+start_frame,end_frame,observation,prototype_decision
+48023,49350,Recording transition and presenter followed by loss of signal,exclude all and connect no locations
+49450,50397,Opening logos and title followed by the book,existing opening retained and book given a review shortcut
+50424,50454,Hand moves between Conker and Berri,Left and Right choose a sampled pose
+50455,50620,Selection flash,keep the recorded white transition
+50628,50710,Stone bridge windmill path and hillside,record order only
+50782,50926,Berri at sign among flowers,independent spawn for Berri
+50998,51286,Conversation beside sign and windmill,sampled silent introduction
+51310,51409,Downhill movement toward blue doors and water,transition to controllable hillside with no barn link
+51422,51560,Zookie reminder and Z plus B prompt,advance prompt only
+51613,51790,Wall flowers camera prompt and wooden crate,three fixed camera directions derived from these views

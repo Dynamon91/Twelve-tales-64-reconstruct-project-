@@ -1,0 +1,3 @@
+803 buffer switches matched in order including 135 host hill renders
+Base 40 last changed VI 3952 distinct successive pictures 719
+Largest absolute nominal timing deviation in milliseconds 6.67

@@ -1,0 +1,7 @@
+* -text
+*.bin binary
+*.z64 binary
+*.pcm binary
+*.csv linguist-generated=true
+*.txt linguist-generated=true
+*.xz binary

@@ -1,0 +1,18 @@
+1459 indexed pictures verified
+All 1010 opening and reward images decoded exactly.
+lesson3 228220 bytes verified, stored in 96120
+30 pause images verified
+49 restart images verified
+168 new story pictures and 18 return corrections verified
+37 compressed banks verified against the build manifest
+Free packed bytes 8560
+field 972800 bytes verified, stored in 373496
+shore 132160 bytes verified, stored in 44200
+stomp 207968 bytes verified, stored in 84328
+duo 134016 bytes verified, stored in 55488
+canal 150208 bytes verified, stored in 58928
+brook 233760 bytes verified, stored in 116616
+basin 239104 bytes verified, stored in 119080
+Lower bank free 6592
+intro 500 approved PCM blocks verified in cartridge
+reward 510 approved PCM blocks verified in cartridge

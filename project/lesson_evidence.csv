@@ -1,0 +1,142 @@
+start_frame,end_frame,observation,prototype_decision
+51790,51800,Wall and crate still in view,review shortcut after camera hint
+51800,52390,Flowers stump and windmill visible as Berri runs,recorded camera sequence pending continuous geometry
+52414,52558,Stream and purple mat between grassy banks,keep crossing in source order without assuming a teleport
+52582,52774,Orange field birds and purple scarecrow with greeting,recorded encounter separate from Conker's lessons
+52798,53017,Runner passes planted rows toward waterfall,continuity shown in sampled sequence
+53040,53224,Ground attack and pumpkin instructions with yellow left arrow,Z plus C-left while grounded
+53254,53530,Charge prompt then dust and running near pumpkin,short directional charge with estimated duration
+53643,53643,Stick and yellow up icon for looking around,hold C-up and move stick with movement locked
+53874,53874,Yellow down icon for zoom in and out,C-down toggles the two camera distances
+54298,54360,Acorn and recovery message,health trigger pending
+54443,55605,Pumpkin fight by a trunk with one projecting branch,solid obstacle only pending branch dynamics
+55690,55690,B prompt by sign,sign text remains unknown
+55940,56355,Dark sky and soil during field fight,R switches review state without inferring an unlock
+56565,56815,Purple creature and hold Z press B prompt,recall and following approximated in training only
+56816,57064,Purple companion by trunk and Berri leaves toward sign,no confirmed companion attack
+57126,57596,Birds scatter and Berri runs beside stream,retain route in recorded order
+57652,57792,Stream crossing near green creature followed by flowered bank,keep separate from previously seen water courses
+57808,58290,Blue door and tree beside multicolor wall,no verified door entry
+58317,58586,Swing around nose and blue A prompt then short flight,first attempt retained as sampled footage
+58614,59226,Return to tree and repeated rotations,buffer A for second release or loop final swing
+59234,59362,Flight to thatch and recovery on upper ridge,restore control on roof
+59390,59525,Acorn visible and Berri jumps near it,estimated pickup radius and no reward assigned
+59564,59730,Changing view along ridge with windmill beyond,rotation and connection unverified
+59730,59895,Berri reaches the roof edge jumps and lands by paving,Down plus A at the near edge starts a sampled departure
+59950,60115,Windmill and waterfall visible from the yard near the tree,retain landmark order
+60170,60390,Stony uphill track leads to flowers and a multi-arm sign,do not infer travel from sign text alone
+60448,60568,View rotates from hilltop toward windmill and bridge,retain sampled turn
+60580,60648,Low stone edges flank an uphill cobbled crossing,playable inclined path with estimated bounds
+60686,60752,Berri faces a closed green door with sunflowers on both sides,no door entry observed
+60789,60839,Berri turns away toward waterfall,continuation pending
+60922,60977,Gift over water on stone approach,local area only
+60978,61125,Fish jumps and reports eating the present,37 samples at four frame spacing ending at 61122
+61126,61188,Berri jumps to right from causeway,water entry
+61216,61216,Green B for swimming,hold B depth behavior estimated
+61233,61233,Blue A to jump out,exit trajectory estimated
+61336,61336,Surface ripples,surface movement
+61528,62017,Below surface and fish near waterfall,selected sightings only
+62128,62191,Surface turn and first taunt,16 images at four frame intervals
+62210,62611,Berri swims among striped fish and gold fish,steerable pursuit with bubble trail
+62612,62643,Second taunt about catch of the day,8 images at four frame intervals
+62650,62850,Blue columns then swim uphill,projected bed with depth-scaled columns
+62910,63015,Surface jumps onto yellow bank,unimplemented bank exit
+63030,63135,Flowers then jump toward vertical line of objects,check pickups separately from the present
+62985,63050,Jump from water to sand then grass,bank exit requires A and forward movement
+63076,63099,Jump toward three acorns above channel,local slope with three visible items
+63111,63125,Sparkle and energy icon with two acorns remaining,only bottom pickup confirmed
+63144,63160,Second jump with two still present,no automatic upper pickups
+63220,63260,Return across stream and past flowers,walkable backtrack
+63340,63340,Stone structure and water,new route unverified
+63335,63410,Berri turns away from water and stonework,review shortcut from grass
+63410,63560,Windmill on left followed by flock dispersing on approach,walk to scarecrow
+63585,63770,Jump and turn near scarecrow,approximate camera switch at close range
+63805,64050,Lesson 2 and hold Z with a yellow button to stomp,provisional Z plus C-down
+64085,64341,Jump and dust then pumpkin appears,stomp with separate miss handling
+64387,64983,Multiple attempts and a flattened pumpkin after impact,projected pumpkin and flattened state
+65023,65570,Further pumpkin appearances and stomp,repeatable local targets
+65600,66050,Moving earth and cut to patch by wooden structure,outcome and progression pending review
+65980,66155,Pumpkin moves near the tree face and vanishes into soil,local burrow cycle
+66260,66330,Purple companion appears beside Berri,review control Z plus B
+66440,66490,Stomp text then paired jump and impact,coordinated stomp
+66505,66580,Winged figure and protest then scarecrow behind,temporary reaction without a reward
+66620,66820,Characters move together near tree,follow movement
+66860,67140,Field and water channel beyond patch,verify route before connecting
+67152,67568,Companion and Berri approach along orange ground,review shortcut from companion practice
+67600,67728,Jump near acorn then sparkles by grille,provisional contact flash without reward
+67792,68144,Frogs and companion by channel with stomp prompt,paired action available with no unlock
+68204,68444,Berri crosses to grass near striped wall,bank walkable and wall deferred
+68444,68722,Companion bobs near Berri during pause at purple and yellow wall,initial idle and approach
+68752,68876,Camera turns from wall toward stream and water spray,splash on entry
+68892,68992,Acorn visible below stone bridge followed by glint,local flash with no persistent reward
+69016,69172,Separate wooden bridge and acorn passing to right,visible acorn only
+69200,69332,Channel bends toward rock as Berri exits onto grass,walkable bank
+69344,69380,Waterfall and broad pool approach,stop on bank pending review
+69381,69451,Initial splash and immediate reversal,allow swimming back to the near bank
+69452,69635,Companion crosses below the acorn near the raft,return view without a pickup
+69636,69798,Second splash and first dive toward submerged masonry,depth control and waterline camera
+69799,69875,Surface by bridge followed by spray and a dive,open span and second descent
+69876,70362,Fish shoal and blue formations with visible bubbles,swimming with collision and rising bubbles
+70363,70576,Shallows and three jumps toward the grass,walkable sandy exit without a map unlock
+70577,70783,Grass and cliff turn past the windmill and barn,continue only through review shortcut from grass
+70784,70872,Rows of shoots and a brown stump near a purple scarecrow,terrain edge and collision in local coordinates
+70873,70970,Two jumps near the post and turn back across the grass,free jumps and approach area
+70971,71033,Lesson 3 title and jump attack,display extracted game lettering
+71034,71134,Hold Z and press yellow icon,C-Down provisionally assigned
+71135,71164,Hit him if you can,third timed prompt
+71165,71313,Two hits and the scarecrow turns upside down,repeatable local attack without reward
+71314,71495,Pause book and turning glove,Start resumes and B exits
+71496,71544,Large N64 logo retreats and first sparkles appear,49 indexed pictures before replaying earlier intro
+71545,72044,Return opening matches much of boot,monotone match with eighteen alternate images
+72045,72160,Title holds before a green pursuit,continue in source order
+72161,72276,Candle and quill and closed book,retain the flash
+72277,72389,Book opens and glove selects Conker,interactive hold at 72340
+72390,72500,Screen turns white,load textures during fade
+72501,72667,Bridge and sign approach,preserve view order without assuming a playable path
+72668,72828,Conker sits and rises and stretches,render terrain and sign around six poses
+72829,72873,Cut to windmill with flying character entering,side camera with animated mill
+72874,72906,Greeting from Conker,show first recorded bubble
+72907,72964,Wake up prompt,show second recorded bubble
+72965,73022,Recover presents,show third recorded bubble
+73023,73079,Gift by scarecrow,show fourth recorded bubble
+73080,73138,Follow the guide,show fifth recorded bubble
+73139,73175,Flying character departs,continue into the crossing in Build 32
+73176,73488,Approach and water crossing,move forward to the middle of the entrance
+73489,73620,Teacher and player close views,scripted introduction
+73621,74142,First pumpkin,punch while stationary
+74143,74990,Ground target,land on target with stomp
+74991,75694,Suspended pumpkin,trigger air attack at height
+75695,76574,Moving pumpkins,spin into three targets in order
+76575,76806,Crate,stomp to open
+76807,77177,Ammunition,scatter five and collect four in the timed route
+77178,77307,Bow and blue gift,continue into gift flash in Build 33
+77308,77692,Present leaves page and opens on desk,match first recording reward pictures without audio
+77693,77801,Return from rainbow to page,match earlier practice reward artwork
+77802,78215,Hand reveals the book illustration,animate sampled page and glove
+78216,78467,Player returns near scarecrow,approach teacher
+78468,78611,Teacher congratulates and mentions swimming,wait for end of speech
+78612,79352,Practice area through butterflies to stone path,move up toward pier
+79353,79397,Second present disappears,fish crosses walkway once
+79398,79480,Fish taunts player,hold input during dialogue
+79481,79558,Control returns,enter water off either edge
+79559,79599,Splash,wait for dive
+79600,80633,First pursuit with visible swim taunts,swim and return toward surface with no catch assumed
+80634,81589,Waterline jumps and dive past coral,follow the turn and the underwater taunt
+81590,82860,Surface swim and return past the arch,keep the approach to the rafts in the same scene
+82861,83204,Climb and collect on the second raft,one acorn
+83205,85452,Missed jumps and repeated approaches,keep the failed attempts and intervening taunt
+85453,85891,Return and reach last raft,retain prior pickup flag
+85892,86336,Stone step then higher terrace,second acorn in the replay
+86337,87588,Back into the bay toward dusk,do not infer a catch or recovered gift
+87589,87787,Two landings with water reentry between them,stop on the slope
+87788,88386,Windmill grass and crops followed by sign,follow local route from shoal
+88387,89000,Door with a circular target then a retreat,block entry and turn around
+89001,89768,Hive and flying characters then stream,keep on route without inferring destination
+89769,90172,Bridge terrace and waterfall,approach shared water
+90173,91218,Submersion and return to land,share swim and bank controls
+91219,92129,Purple pad and closed bars then opening blue door,only the observed door permits entry
+92130,93983,Crate impacts and present in barn,estimate live unlock after four particular breaks
+93984,94367,Barn Busters page followed by shared desk gift and rainbow,use own page then aligned gift images
+94368,95048,Barn Busters then practice page,keep the title and page order
+95049,95803,Numbers and dropout,retain clean page until black cut and suppress static
+95804,95944,Restart ends in progress,no continuation inferred
