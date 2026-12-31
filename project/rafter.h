@@ -1,3 +1,6 @@
+#ifndef TAIL_FIT
+#include "tail_track.h"
+#endif
 #ifndef POSE_FIT
 #include "pose_track.h"
 #endif
@@ -114,6 +117,16 @@ static void loftShot(SqView*v,Last*g){
   int impact=clamp(12-2*abs_i(f-93497),0,12)+clamp(9-2*abs_i(f-93534),0,9);
   flex=clamp(5+impact+p[3],0,18);
  }
+ // Each correction lasts exactly one scheduled view.
+ const signed char *motion=0;
+ if(f>=93366&&f<=93557){
+#ifdef TAIL_FIT
+  motion=trial;
+#else
+  motion=tailTrack[f<93498?(f-93366)/4:33+(f-93498)/3];
+#endif
+  k[1]+=motion[2];
+ }
  BrookCam person=*c;person.y=0;person.aim=k[0];person.pitch=k[1]-47;
  person.z=1400-222*60/h;
  Glen a={.x=0,.z=1400,.face=lift<0?10:54,.stride=g->stride,.walk=g->run,.t=g->t,.f=f,.move=air?GFLICK:0};
@@ -122,7 +135,7 @@ static void loftShot(SqView*v,Last*g){
    l3Shade(c,0,1400,77);
    sqWalls(v,-60,60,-60,60,0,50,FN_CRATE,63,63,63);
    if(c->y>50)sqTile(v,-60,60,-60,60,50,50,FN_LID,63,63,63,0);
-  }else glHeroPose(&a,&person,-1,lift<0?15:-15,abs_i(lift)+1,air,flex);
+  }else glHeroPose(&a,&person,-1,lift<0?15:-15,abs_i(lift)+1,air,flex,motion);
  }
  v->g=saved;
 }

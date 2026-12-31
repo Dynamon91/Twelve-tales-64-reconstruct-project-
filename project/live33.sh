@@ -3,7 +3,7 @@ set -eo pipefail
 D=/tmp/mupen64plus-core-master
 export LD_LIBRARY_PATH=$D/projects/unix
 gcc vi_capture.c -I"$D/src/api" -L"$LD_LIBRARY_PATH" -l:libmupen64plus.so.2 -o /tmp/check
-rom=Twelve-Tales-N64-44.z64
+rom=Twelve-Tales-N64-45.z64
 # Controller 1. C-up + Start at the pier. Move toward the gift, allow
 # the fish to cross, jump off the right edge, dive, reset and return.
 python3 - <<'PY'
