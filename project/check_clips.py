@@ -1,7 +1,7 @@
 from pathlib import Path
 import ctypes as c,re
 lz=c.CDLL('liblz4.so.1')
-r=Path('Twelve-Tales-N64-48.z64').read_bytes()
+r=Path('Twelve-Tales-N64-49.z64').read_bytes()
 import struct,csv,hashlib
 header=Path("layout.h").read_text()
 def define(key):

@@ -1,3 +1,5 @@
+#include "landing49.h"
+#include "landing49_room.h"
 #ifndef TAIL_FIT
 #include "pivot48_track.h"
 #endif
@@ -52,6 +54,7 @@ static void loftPaving(Pixel*out,int line,int post){
 }
 static void loftShot(SqView*v,Last*g){
  int f=g->f,t=f-93366,i=t/8,r=t%8,k[10];
+ if(f>=93490&&f<=93530){landingRoom(v,f);return;}
  for(int j=0;j<10;j++)k[j]=(loftKey[i][j]*(8-r)+loftKey[i+1][j]*r)/4;
  BrookCam*c=&v->c;
  int line=clamp(k[7],20,180),beam=k[9],post=k[8];

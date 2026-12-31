@@ -43,12 +43,11 @@ static void glTail(BrookCam*c,int x,int y,int z,int yaw,int tilt){
 // Shoulder, hip, jaw and tail pivots move independently of heading.
 #include "profile_tail.h"
 #include "profile_face.h"
+#include "landing49_floor.h"
 #include "pivot48_head.h"
 static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne,int flex,const signed char *motion){
  int t=g->t,x=g->x,z=g->z,y=glHeight(x,z)+g->h;
  int yaw=bow>=0?1:(g->face+g->spin)&63;
- int turning=lift&&g->f>=93490&&g->f<=93530;
- if(turning)yaw=landingAngle(g->f,0);
  int cs=hiSin(yaw+16),sn=hiSin(yaw);
  int walk=g->walk&&bow<0&&!g->h&&!flex;
  int gait=walk?hiSin(g->stride)/32:g->h?5:0;
@@ -65,12 +64,6 @@ static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne
   int tuck=lift&&airborne&&g->f>=93474&&g->f<93496;
   L3Rig q=glRig(c,x+(d*cs*6+off*sn)/256-(tuck?10:0),y+(off>0?off/2:0)+(tuck?6:0),z+(-d*sn*6+off*cs)/256,yaw,off/2);
   glBand(&q,3,21,4,5,15,1,GL_FUR,15);
-  if(turning){
-   q.cx+=sn*5/256;q.cz-=cs*3/256;
-   glBand(&q,0,6,8,6,7,0,GL_SHOES,7);
-   glBand(&q,0,2,7,8,15,1,GL_TIP,15);
-   continue;
-  }
   glBand(&q,0,6,6,5,7,0,GL_SHOES,7);
   glBand(&q,0,2,5,6,15,1,GL_TIP,15);
  }
@@ -90,10 +83,6 @@ static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne
  int shift=tilt*3/4;
  int hy=y+37-tilt;
  L3Rig head=glRig(c,x+shift*sn/256,hy,z-shift*cs/256,yaw,-tilt/2);
- if(turning){
-  landingHead(c,head.cx+(g->f>=93498&&g->f<93501?6:0),hy,head.cz,landingAngle(g->f,1));
-  return;
- }
  int front=cs>=-40;
  if(lift)profileFace(&head,sweep<0?-1:1);else{
  const Pixel*face=front?GL_FACE:GL_FUR;

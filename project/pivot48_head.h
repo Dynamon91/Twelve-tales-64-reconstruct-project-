@@ -21,8 +21,8 @@ static void landingHead(BrookCam*c,int x,int y,int z,int angle){
  for(int k=-1;k<=1;k+=2){
   if(k*sn>180)continue;
   L3Rig cheek=glRig(c,x+(k*8*cs+9*sn)/256,y+1,z+(k*8*sn-9*cs)/256,angle,0);
-  glOval(&cheek,0,9,7,GL_TIP,15);
-  if(cs<0)continue;
+  glOval(&cheek,-1,11,8,GL_TIP,15);
+  if(cs<20)continue;
   int outer=k*11,inner=k*3;
   bquad(c,faceVertex(c,x,y+8,z,sn,cs,outer,10,1,18),
           faceVertex(c,x,y+8,z,sn,cs,inner,16,14,18),
@@ -30,14 +30,14 @@ static void landingHead(BrookCam*c,int x,int y,int z,int angle){
           faceVertex(c,x,y+17,z,sn,cs,outer,9,1,1),turnEye,31,0);
  }
  if(cs>=0){
-  L3Rig jaw=glRig(c,x+14*sn/256,y,z-14*cs/256,angle,0);
-  glOval(&jaw,-2,10,8,GL_TIP,15);
+  L3Rig jaw=glRig(c,x+13*sn/256,y,z-14*cs/256,angle,0);
+  glOval(&jaw,-2,10,9,GL_TIP,15);
   if(cs>200){
    L3Rig smile=glRig(c,x+17*sn/256,y+1,z-17*cs/256,angle,0);
-   glBand(&smile,0,2,2,4,6,4,GL_SHOES,7);
+   glBand(&smile,0,2,2,4,6,4,loftBlack,3);
   }
   L3Rig nose=glRig(c,x+19*sn/256,y+6,z-19*cs/256,angle,0);
-  glBand(&nose,-2,1,2,4,6,4,GL_SHOES,7);
-  glBand(&nose,1,4,4,1,4,2,GL_SHOES,7);
+  glBand(&nose,-2,1,2,4,6,4,loftBlack,3);
+  glBand(&nose,1,4,4,1,4,2,loftBlack,3);
  }
 }

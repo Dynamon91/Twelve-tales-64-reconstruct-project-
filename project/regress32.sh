@@ -4,7 +4,7 @@ set -eu
 D=/tmp/mupen64plus-core-master
 export LD_LIBRARY_PATH=$D/projects/unix
 gcc vi_capture.c -I"$D/src/api" -L"$LD_LIBRARY_PATH" -l:libmupen64plus.so.2 -o /tmp/check
-rom=Twelve-Tales-N64-48.z64
+rom=Twelve-Tales-N64-49.z64
 for pair in shore:2 stomp:8 duo:1 canal:4 brook:16 basin:64 lesson3:128;do
  bank=${pair%:*}
  key=${pair#*:}
