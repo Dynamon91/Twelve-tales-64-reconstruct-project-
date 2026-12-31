@@ -1,5 +1,5 @@
 #ifndef TAIL_FIT
-#include "contact_track.h"
+#include "coat_track.h"
 #endif
 #ifndef POSE_FIT
 #include "pose_track.h"
@@ -123,7 +123,7 @@ static void loftShot(SqView*v,Last*g){
 #ifdef TAIL_FIT
   motion=trial;
 #else
-  motion=contactTrack[f<93498?(f-93366)/4:33+(f-93498)/3];
+  motion=coatTrack[f<93498?(f-93366)/4:33+(f-93498)/3];
 #endif
   k[1]+=motion[2];
 #if !defined(TAIL_FIT) || defined(CONTACT_FIT)

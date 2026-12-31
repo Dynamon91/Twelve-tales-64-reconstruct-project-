@@ -54,12 +54,13 @@ static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne
  int tail=bow>=0?clamp(10-bow/2,2,12):g->h?14:walk?12+hiSin(t*2)/100:6+hiSin(t)/90;
  if(motion)gait+=motion[3];
  if(!airborne)glShadow(c,x,z,23);
- if(lift)profileTail(c,x,y,z,sweep<0?1:-1,lift+(motion?motion[0]:0),motion?motion[1]:0);else if(cs>=0)glTail(c,x,y,z,bow>=0?-13:yaw,tail);
+ if(lift)profileTail(c,x,y,z,sweep<0?1:-1,lift+(motion?motion[0]:0),motion?motion[1]:0,g->f>=93478&&g->f<93495);else if(cs>=0)glTail(c,x,y,z,bow>=0?-13:yaw,tail);
  if(walk)y+=abs_i(gait)/3;
  for(int k=-1;k<=1;k+=2){
   int d=sn<0?k:-k;
   int off=d*gait;
-  L3Rig q=glRig(c,x+(d*cs*6+off*sn)/256,y+(off>0?off/2:0),z+(-d*sn*6+off*cs)/256,yaw,off/2);
+  int tuck=lift&&airborne&&g->f>=93474&&g->f<93496;
+  L3Rig q=glRig(c,x+(d*cs*6+off*sn)/256-(tuck?10:0),y+(off>0?off/2:0)+(tuck?6:0),z+(-d*sn*6+off*cs)/256,yaw,off/2);
   glBand(&q,3,21,4,5,15,1,GL_FUR,15);
   glBand(&q,0,6,6,5,7,0,GL_SHOES,7);
   glBand(&q,0,2,5,6,15,1,GL_TIP,15);

@@ -1,7 +1,7 @@
 from pcm34 import decode
 from pathlib import Path
 import re
-r=Path("Twelve-Tales-N64-46.z64").read_bytes()
+r=Path("Twelve-Tales-N64-47.z64").read_bytes()
 assert len(r)==64*1024*1024
 o=list(map(int,re.findall('[0-9]+',Path('layout.h').read_text().splitlines()[0].split('{')[1])))
 assert len(o)==1011

@@ -3,9 +3,9 @@
 static void profileFace(L3Rig *head,int dir){
  BrookCam*c=head->c;
  int x=head->cx,z=head->cz,y=71+head->lift;
- glBand(head,0,6,7,14,15,12,GL_FUR,15);
- glBand(head,6,18,14,14,12,5,GL_FUR,15);
- glBand(head,18,25,13,6,5,1,GL_FUR,15);
+ glBand(head,0,6,7,14,15,12,coatHead,15);
+ glBand(head,6,18,14,14,12,5,coatHead,15);
+ glBand(head,18,25,13,6,5,1,coatHead,15);
  L3Rig cheek=glRig(c,x+dir*5,y+2,z-8,0,0);
  glOval(&cheek,0,9,7,GL_TIP,15);
  L3Rig muzzle=glRig(c,x+dir*11,y+3,z-11,0,0);
