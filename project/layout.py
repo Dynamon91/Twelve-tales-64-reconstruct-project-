@@ -178,8 +178,8 @@ with open('packed.bin','wb') as f,open('layout.h','w') as h:
    print('static const u32 '+key+'[]={'+','.join(map(str,vals))+'};',file=h)
   print('Remaining after Lesson 3',0x3f00000-f.tell())
   assert f.tell()<=0x3f00000
-  assert bank.tell()<=0xc0000
-  print('Lower bank free',0xc0000-bank.tell())
+  assert bank.tell()<=0xb4000
+  print('Lower bank free',0xb4000-bank.tell())
 
  times=list(map(int,Path('story_times.csv').read_text().splitlines()[1:]))
  data=Path('story.bin').read_bytes()

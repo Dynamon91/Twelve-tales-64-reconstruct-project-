@@ -13,6 +13,11 @@ static void fnPageDraw(Pixel*out,int k,const Pixel*pal){
 #ifdef __mips__
 #define FN_READY ((Pixel*)0x80380000u)
 static void fnPrep(int replay){
+ // The replay scratch buffer ends at 0x8039c200. Upload separately from the executable.
+ extern unsigned char __loft_start[],__loft_end[];
+ u32 bytes=(u32)__loft_end-(u32)__loft_start;
+ read_cart(0x3a0000,0x100f4000u,bytes);
+ for(u32 j=0;j<bytes;j+=16)__asm__ volatile("cache 0x11,0(%0)"::"r"(__loft_start+j):"memory");
  loadPatch(BASE+LAST_POS,0x8030d800u);
  if(replay){
   Last g;fnReset(&g,0);

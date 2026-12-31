@@ -4,6 +4,7 @@
 /project/player.bin
 /project/packed.bin
 /project/lower.bin
+/project/loft_materials.bin
 *.z64
 !/project/ipl3_compat.z64
 *.n64

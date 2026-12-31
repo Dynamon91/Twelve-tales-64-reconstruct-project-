@@ -1,43 +1,54 @@
 #include "pivot48_eye.h"
 // Angles are in 64ths of a turn. The head leads the shoulders at touchdown.
 static int landingAngle(int f,int head){
- static const signed char angles[][2]={{-14,-19},{-8,-10},{5,3},{10,12},{12,14},{16,21},{17,20},{16,17},{15,15},{16,18},{17,20},{18,21},{19,22}};
+ static const signed char angles[][2]={{-14,-19},{-9,-18},{5,2},{10,12},{12,14},{16,21},{17,20},{16,17},{15,15},{16,18},{17,20},{18,21},{19,22},
+   {23,26},{-21,-21},{-16,-17},{-15,-16},{-15,-17},{-18,-20},{-16,-19},{-17,-20},{-18,-19}};
  int i=f<93498?(f-93490)/4:2+(f-93498)/3;
  return angles[i][head];
 }
 static BrookPoint faceVertex(BrookCam*c,int x,int y,int z,int sn,int cs,int dx,int dz,int u,int v){
  return bp(c,x+(dx*cs+dz*sn)/256,y,z+(dx*sn-dz*cs)/256,u,v);
 }
+// Sweep a rounded patch across six latitudes. The center follows the yaw
+// of the skull. The texture light stays on the upper part of each lobe.
+static void faceLobe(BrookCam*c,int x,int y,int z,int w,int h,int d,const Pixel*tex,int mask){
+ static const signed char height[]={-16,-11,-5,4,11,16},rad[]={6,13,16,16,13,7};
+ BrookPoint ring[2][5];
+ for(int j=0;j<6;j++){
+  BrookPoint*a=ring[j&1],*b=ring[(j+1)&1];
+  for(int m=0;m<=4;m++){
+   int u=hiSin(m*8-16),v=hiSin(m*8);
+   a[m]=bp(c,x+(u*w*rad[j])/4096,y+h*height[j]/16,z-(v*d*rad[j])/4096,
+           31+(u*rad[j]*30)/4096,(16-height[j])*mask/32);
+  }
+  if(j)for(int m=0;m<4;m++)bquad(c,b[m],b[m+1],a[m+1],a[m],tex,mask,0);
+ }
+}
 static void landingHead(BrookCam*c,int x,int y,int z,int angle){
  int sn=hiSin(angle),cs=hiSin(angle+16);
- L3Rig skull=glRig(c,x,y,z,angle,0);
- glBand(&skull,0,6,8,15,15,11,coatHead,15);
- glBand(&skull,6,17,15,15,11,5,coatHead,15);
- glBand(&skull,17,24,15,8,5,0,coatHead,15);
  for(int k=-1;k<=1;k+=2){
-  L3Rig ear=glRig(c,x+(k*11*cs-4*sn)/256,y+18,z+(k*11*sn+4*cs)/256,angle,0);
-  glBand(&ear,0,6,5,3,12,1,coatHead,15);
+  int ex=x+(k*11*cs-5*sn)/256,ez=z+(k*11*sn+5*cs)/256;
+  faceLobe(c,ex,y+21,ez,5,5,4,loftAuburn,15);
+  if(cs>0)faceLobe(c,ex,y+23,ez-2,2,1,2,loftCream,15);
  }
+ faceLobe(c,x,y+12,z,15,12,14,loftAuburn,15);
+ if(cs< -140)return;
  for(int k=-1;k<=1;k+=2){
   if(k*sn>180)continue;
-  L3Rig cheek=glRig(c,x+(k*8*cs+9*sn)/256,y+1,z+(k*8*sn-9*cs)/256,angle,0);
-  glOval(&cheek,-1,11,8,GL_TIP,15);
-  if(cs<20)continue;
-  int outer=k*11,inner=k*3;
+  int cx=x+(k*9*cs+7*sn)/256,cz=z+(k*9*sn-7*cs)/256;
+  faceLobe(c,cx,y+6,cz,6+abs_i(sn)*3/256,5,6,loftCream,15);
+  if(cs<25)continue;
+  int outer=k*10,inner=k*3;
   bquad(c,faceVertex(c,x,y+8,z,sn,cs,outer,10,1,18),
-          faceVertex(c,x,y+8,z,sn,cs,inner,16,14,18),
-          faceVertex(c,x,y+17,z,sn,cs,inner,13,14,1),
-          faceVertex(c,x,y+17,z,sn,cs,outer,9,1,1),turnEye,31,0);
+          faceVertex(c,x,y+8,z,sn,cs,inner,15,14,18),
+          faceVertex(c,x,y+16,z,sn,cs,inner,13,14,1),
+          faceVertex(c,x,y+16,z,sn,cs,outer,9,1,1),turnEye,31,0);
  }
  if(cs>=0){
-  L3Rig jaw=glRig(c,x+13*sn/256,y,z-14*cs/256,angle,0);
-  glOval(&jaw,-2,10,9,GL_TIP,15);
-  if(cs>200){
-   L3Rig smile=glRig(c,x+17*sn/256,y+1,z-17*cs/256,angle,0);
-   glBand(&smile,0,2,2,4,6,4,loftBlack,3);
-  }
-  L3Rig nose=glRig(c,x+19*sn/256,y+6,z-19*cs/256,angle,0);
-  glBand(&nose,-2,1,2,4,6,4,loftBlack,3);
-  glBand(&nose,1,4,4,1,4,2,loftBlack,3);
+  int jaw=x+14*sn/256;
+  faceLobe(c,jaw,y+4,z-14*cs/256,6+cs*3/256,5,5,loftCream,15);
+  int lip=x+16*sn/256;
+  faceLobe(c,lip,y+1,z-18*cs/256,2,1,1,loftBlack,3);
+  faceLobe(c,x+19*sn/256,y+6,z-19*cs/256,3,2,3,loftBlack,3);
  }
 }

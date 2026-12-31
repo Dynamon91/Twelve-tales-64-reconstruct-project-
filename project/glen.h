@@ -43,6 +43,11 @@ static void glTail(BrookCam*c,int x,int y,int z,int yaw,int tilt){
 // Shoulder, hip, jaw and tail pivots move independently of heading.
 #include "profile_tail.h"
 #include "profile_face.h"
+#ifdef __mips__
+#define LOFT_MATERIAL __attribute__((section(".loft"),aligned(16)))
+#else
+#define LOFT_MATERIAL
+#endif
 #include "landing49_floor.h"
 #include "pivot48_head.h"
 static void glHeroPose(Glen*g,BrookCam*c,int bow,int sweep,int lift,int airborne,int flex,const signed char *motion){

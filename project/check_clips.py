@@ -1,7 +1,7 @@
 from pathlib import Path
 import ctypes as c,re
 lz=c.CDLL('liblz4.so.1')
-r=Path('Twelve-Tales-N64-49.z64').read_bytes()
+r=Path('Twelve-Tales-N64-50.z64').read_bytes()
 import struct,csv,hashlib
 header=Path("layout.h").read_text()
 def define(key):
@@ -173,5 +173,7 @@ for bank in ('field','shore','stomp','duo','canal','brook'):
   pos+=size
  assert decoded==raw
  print(bank,len(raw),'bytes verified, stored in',pos-start)
-assert pos<=0x100000
-print('Lower bank free',0x100000-pos)
+assert pos<=0xf4000
+art=Path('loft_materials.bin').read_bytes()
+assert 0<len(art)<=0xc000 and len(art)%16==0 and r[0xf4000:0xf4000+len(art)]==art
+print('Lower bank free',0xf4000-pos,'Loft materials',len(art))
