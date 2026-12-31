@@ -10,10 +10,16 @@ typedef struct {
  signed char handX,handY;
  unsigned char lightTip;
 } LoftLanding;
-#ifdef LANDING_FIT
+// A recorded pose has a base rig and bounded joint and camera corrections.
+// Keep the original table accessible to the offline fitters only.
+#if defined(LANDING_FIT)
 static signed char landingOffsets[22][16];
-#else
+static const signed char straight[12]={0};
+#elif defined(MOTION_FIT)
 #include "landing49_track.h"
+static signed char motionKeys[68][29];
+#else
+#include "motion51_track.h"
 #endif
 static const LoftLanding loftLandings[]={
  {196,122,105,-23,18, {21,-9,45,19,65,27}, {-2,-13,0},{-19,-16,-4},-4,2,0}, // 93490
@@ -39,7 +45,20 @@ static const LoftLanding loftLandings[]={
  {166,122,56,-14,20, {25,15, 56,19, 80,58}, {-5,-14, 2},{14,-10,12},-19,4,1}, // 93552
  {168,121,56,-15,21, {15,14, 53,39, 70,70}, {10,-13, 6},{-9,-13,-9},-20,8,1} // 93555
 };
-static int loftPhase(int f){return f<93498?(f-93490)/4:2+(f-93498)/3;}
+static int loftPhase(int f){
+#ifdef LANDING_FIT
+ return f<93498?(f-93490)/4:2+(f-93498)/3;
+#else
+ return motionKeys[f-93490][28];
+#endif
+}
+static const signed char*loftOffsets(int f){
+#ifdef LANDING_FIT
+ return landingOffsets[loftPhase(f)];
+#else
+ return motionKeys[f-93490];
+#endif
+}
 static int loftCurve(const signed char*p,int t){
  int u=8-t;
  return (3*u*u*t*p[0]+3*u*t*t*p[2]+t*t*t*p[4])/512;
@@ -112,15 +131,25 @@ static void loftLeg(BrookCam*c,LoftFoot foot,int side,int dir){
 }
 static void loftLanding(BrookCam*c,int f){
  int i=loftPhase(f);
- const signed char*o=landingOffsets[i];
+ const signed char*o=loftOffsets(f);
+#ifdef LANDING_FIT
+ const signed char*d=straight;
+#else
+ const signed char*d=o+16;
+#endif
  LoftLanding pose=loftLandings[i];
  pose.aim+=o[9];pose.row+=o[10];pose.size+=o[11];
  pose.path[4]+=o[12];pose.path[5]+=o[13];
+ pose.path[0]+=d[1];pose.path[1]+=d[2];
+ pose.path[2]+=d[3];pose.path[3]+=d[4];
+ pose.handX+=d[5];pose.handY+=d[6];
+ pose.near.x+=d[7];pose.near.y+=d[8];pose.near.pitch+=d[9];
+ pose.rear.x+=d[10];pose.rear.y+=d[11];
  const LoftLanding*k=&pose;
  c->aim=k->aim;c->pitch=k->row-47;c->y=0;c->z=1400-222*60/k->size;
- int dir=f<93498||f>=93534?-1:1;
+ int dir=i<2||i>=14?-1:1;
  int x=k->headX+o[14],y=k->headY+o[15],sx=x*2/3,sy=y*2/3;
- if((f>=93494&&f<93510)||f>=93531){
+ if((i>=1&&i<6)||i>=13){
   BrookCam shadow=*c;
   shadow.y=-k->near.y+abs_i(hiSin(k->near.pitch))*10/256;
   l3Shade(&shadow,k->near.x,1393,15);
@@ -130,13 +159,13 @@ static void loftLanding(BrookCam*c,int f){
  loftLink(c,sx,sy,sx+dir*11,sy-7,1409,4,3,coatHead,1);
  L3Rig hand=glRig(c,sx+dir*11,sy-10,1409,0,0);
  glOval(&hand,0,7,5,loftGlove,7);
- L3Rig hips=glRig(c,0,-8,1400,landingAngle(f,0),0);
+ L3Rig hips=glRig(c,0,-8,1400,landingAngle(i,0),0);
  glOval(&hips,0,17,11,coatHead,15);
  loftLeg(c,k->near,-1,dir);
  loftLink(c,0,1,sx,sy,1400,10,9,GL_BIB,1);
- if((f>=93498&&f<93522)||f>=93531){
+ if((i>=2&&i<10)||i>=13){
   // The yellow patch turns away with the shoulder as the body rolls.
-  int w=f<93504?4:8;
+  int w=i<4?4:8;
   int a=dir<0?7-w:-7;
   bquad(c,bp(c,a,4,1389,0,3),bp(c,a+w,4,1388,62,3),
         bp(c,sx+a+dir+w,sy+3,1388,62,0),bp(c,sx+a,sy+3,1389,0,0),loftGold,3,0);
@@ -145,5 +174,5 @@ static void loftLanding(BrookCam*c,int f){
  loftLink(c,sx-3,sy,k->handX,k->handY,1389,5,4,coatHead,0);
  hand=glRig(c,k->handX,k->handY-4,1386,0,0);
  glOval(&hand,0,9,6,loftGlove,7);
- landingHead(c,x,y-12,1396,landingAngle(f,1));
+ landingHead(c,x,y-12,1396,landingAngle(i,1)+d[0]);
 }

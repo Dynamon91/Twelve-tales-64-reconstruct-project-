@@ -262,6 +262,9 @@ static int fnPageAt(int f){
  int i=0;while(i+1<FN_N&&fnPage[i+1][0]<=f-FN_BOOK)i++;return i;
 }
 static int fnNext(int f){
+ // The source holds the same view at 93503 and 93504.
+ if(f==93503)return 93505;
+ if(f>=93494&&f<93507)return f+1;
  if(f>=93474&&f<93498)return f+4; // close profile and beam clearance
  if(f>=93288&&f<93300)return f+4; // allow four ticks during the close pumpkin bounce
  if(f==92672)return 92680; // use the apex hold to prepare the post-impact view

@@ -89,9 +89,11 @@ static void followDust(Pixel*out,int i){
   }
  }
 }
-static void landingRoom(SqView*v,int f){
+// Outside the close-up, draw all four layers in one call. During the
+// turn each layer is also usable independently on an off-screen buffer.
+static void landingPass(SqView*v,int f,int layers){
  int i=loftPhase(f);
- const signed char*o=landingOffsets[i];
+ const signed char*o=loftOffsets(f);
  LoftView view=loftViews[i];
  view.horizon+=o[0];view.seam+=o[1];view.box+=o[2];view.bottom+=o[3];
  view.width+=o[4];view.angle+=o[5];view.overhead+=o[6];view.post+=o[7];
@@ -103,59 +105,68 @@ static void landingRoom(SqView*v,int f){
  int line=i>=9&&i<13?180:k->horizon;
  c->x=0;c->y=0;c->z=1178;c->aim=160;c->pitch=line-47;
  v->sn=0;v->cs=256;v->dist=222;
- if(i>=13) followWall(c->out,i,line);
- else if(i>=9){
-  static const int width[]={39,51,59,64};
-  int w=width[i-9];
-  for(int y=0;y<180;y++){
-   Pixel*dest=c->out+y*320;
-   const Pixel*strip=loftPlaster+(y*24/180)*64;
-   for(int x=0,u=0;x<320;x++,u+=w)dest[x]=strip[u/320];
+ if(layers&1){
+  if(i>=13) followWall(c->out,i,line);
+  else if(i>=9){
+   static const int width[]={39,51,59,64};
+   int w=width[i-9];
+   for(int y=0;y<180;y++){
+    Pixel*dest=c->out+y*320;
+    const Pixel*strip=loftPlaster+(y*24/180)*64;
+    for(int x=0,u=0;x<320;x++,u+=w)dest[x]=strip[u/320];
+   }
+  }else blit(c->out,FN_LOFTWALL,48,12,0,0,320,line,0);
+  if(i<13&&line<180){
+   blit(c->out,SQ_MOSS,64,32,0,line-8,320,10,0);
+   landingFloor(c->out,line,k->seam);
   }
- }else blit(c->out,FN_LOFTWALL,48,12,0,0,320,line,0);
- if(i<13&&line<180){
-  blit(c->out,SQ_MOSS,64,32,0,line-8,320,10,0);
-  landingFloor(c->out,line,k->seam);
  }
- if(k->post>-20&&k->post<335)fnPost(v,k->post-160,0,15,243,FN_BEAM);
- if(k->bar> -50)fnSprite(v,k->bar-160,-5,0,FN_BAR,84,58,77,0);
- if(k->gourd>0){
-  BrookCam lens=*c;lens.aim=k->gourd;lens.pitch=line-47;lens.z=0;
-  pumpkinBody(&lens,0,0,395,30,0,3);
- }
- if(k->overhead>0){
-  if(!i)blit(c->out,FN_THATCH,64,32,0,0,320,k->overhead,0);
-  else{
-   // Sloping underside. The roof edge recedes towards the vanishing point.
-   static const int end[]={159,173,149,137,101,64};
-   int e=end[i-7],y=k->overhead;
-   c->pitch=-47;
-   for(int j=0;j<4;j++){
-    int a=-y+21*j,b=a+21;
-    sqQuad(v,sqP(v,-160,a,0,0,0),sqP(v,e-160,21*j,0,63,0),
-      sqP(v,e-160,21*j+21,0,63,31),sqP(v,-160,b,0,0,31),FN_BEAM,31,0);
+ if(layers&2){
+  if(k->post>-20&&k->post<335)fnPost(v,k->post-160,0,15,243,FN_BEAM);
+  if(k->bar> -50)fnSprite(v,k->bar-160,-5,0,FN_BAR,84,58,77,0);
+  if(k->gourd>0){
+   BrookCam lens=*c;lens.aim=k->gourd;lens.pitch=line-47;lens.z=0;
+   pumpkinBody(&lens,0,0,395,30,0,3);
+  }
+  if(k->overhead>0){
+   if(!i)blit(c->out,FN_THATCH,64,32,0,0,320,k->overhead,0);
+   else{
+    // Sloping underside. The roof edge recedes towards the vanishing point.
+    static const int end[]={159,173,149,137,101,64};
+    int e=end[i-7],y=k->overhead;
+    c->pitch=-47;
+    for(int j=0;j<4;j++){
+     int a=-y+21*j,b=a+21;
+     sqQuad(v,sqP(v,-160,a,0,0,0),sqP(v,e-160,21*j,0,63,0),
+       sqP(v,e-160,21*j+21,0,63,31),sqP(v,-160,b,0,0,31),FN_BEAM,31,0);
+    }
    }
   }
+  if(i>=16){
+   c->pitch=-47;
+   int end=k->post+43;
+   sqQuad(v,sqP(v,-160,-30,0,0,0),sqP(v,end-160,0,0,63,0),
+          sqP(v,end-160,24,0,63,31),sqP(v,-160,8,0,0,31),FN_BEAM,31,0);
+  }
  }
- if(i>=16){
-  c->pitch=-47;
-  int end=k->post+43;
-  sqQuad(v,sqP(v,-160,-30,0,0,0),sqP(v,end-160,0,0,63,0),
-         sqP(v,end-160,24,0,63,31),sqP(v,-160,8,0,0,31),FN_BEAM,31,0);
+ if(layers&4){
+  // The runner crosses the depth of the crate after landing.
+  if(i>13)followDust(c->out,i);
+  if(i>=17)loftLanding(c,f);
+  if(k->bottom<=220){
+   int dist=60+222*120/k->width;
+   v->sn=hiSin(k->angle);v->cs=hiSin(k->angle+16);v->dist=dist;
+   c->z=1400-dist;c->aim=k->box;c->y=i<7?64:34;
+   c->pitch=k->bottom-47-c->y*222/(dist-60);
+   l3Shade(c,0,1340,67);
+   sqWalls(v,-60,60,-60,60,0,i>=13?55:63,FN_CRATE,63,63,63);
+   if(c->y>63)sqTile(v,-60,60,-60,60,63,63,FN_LID,63,63,63,0);
+  }
  }
- // The runner crosses the depth of the crate after landing.
- if(i>13)followDust(c->out,i);
- if(i>=17)loftLanding(c,f);
- if(k->bottom<=220){
-  int dist=60+222*120/k->width;
-  v->sn=hiSin(k->angle);v->cs=hiSin(k->angle+16);v->dist=dist;
-  c->z=1400-dist;c->aim=k->box;c->y=i<7?64:34;
-  c->pitch=k->bottom-47-c->y*222/(dist-60);
-  l3Shade(c,0,1340,67);
-  sqWalls(v,-60,60,-60,60,0,i>=13?55:63,FN_CRATE,63,63,63);
-  if(c->y>63)sqTile(v,-60,60,-60,60,63,63,FN_LID,63,63,63,0);
+ if(layers&8){
+  if(i<17)loftLanding(c,f);
+  if(i==13)followDust(c->out,i);
  }
- if(i<17)loftLanding(c,f);
- if(i==13)followDust(c->out,i);
  v->g=saved;
 }
+static void landingRoom(SqView*v,int f){landingPass(v,f,15);}

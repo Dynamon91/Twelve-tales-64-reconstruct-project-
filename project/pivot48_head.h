@@ -1,9 +1,8 @@
 #include "pivot48_eye.h"
 // Angles are in 64ths of a turn. The head leads the shoulders at touchdown.
-static int landingAngle(int f,int head){
+static int landingAngle(int i,int head){
  static const signed char angles[][2]={{-14,-19},{-9,-18},{5,2},{10,12},{12,14},{16,21},{17,20},{16,17},{15,15},{16,18},{17,20},{18,21},{19,22},
    {23,26},{-21,-21},{-16,-17},{-15,-16},{-15,-17},{-18,-20},{-16,-19},{-17,-20},{-18,-19}};
- int i=f<93498?(f-93490)/4:2+(f-93498)/3;
  return angles[i][head];
 }
 static BrookPoint faceVertex(BrookCam*c,int x,int y,int z,int sn,int cs,int dx,int dz,int u,int v){

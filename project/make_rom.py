@@ -13,4 +13,4 @@ put(0xf4000,Path('loft_materials.bin').read_bytes(),0xc000)
 a=Path('packed.bin').read_bytes()
 assert len(a)<=0x3f00000
 put(1<<20,a,63<<20)
-Path('Twelve-Tales-N64-50.z64').write_bytes(r)
+Path('Twelve-Tales-N64-51.z64').write_bytes(r)

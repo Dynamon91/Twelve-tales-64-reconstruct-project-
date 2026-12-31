@@ -12,6 +12,7 @@ static void fnPageDraw(Pixel*out,int k,const Pixel*pal){
 }
 #ifdef __mips__
 #define FN_READY ((Pixel*)0x80380000u)
+#include "motion51_cache.h"
 static void fnPrep(int replay){
  // The replay scratch buffer ends at 0x8039c200. Upload separately from the executable.
  extern unsigned char __loft_start[],__loft_end[];
@@ -43,6 +44,7 @@ static void fnPlay(u32*b,int replay,int start,u32 inherited,u32 origin){
  }
  u32 prev=0xffff,mark=origin,steps=(inherited&&replay),carry=0,edge=0;
  Last g;fnReset(&g,start);
+ int layer=0;
  for(;;){
   *b^=1;
   Pixel*dst=(Pixel*)(0x80000000u+FB(*b)+19200);
@@ -62,8 +64,17 @@ static void fnPlay(u32*b,int replay,int start,u32 inherited,u32 origin){
     for(int i=0;i<24;i++)fnStep(&ahead,0,0,0,0,1);
     fnDraw(&ahead,FN_READY,1);
    }
-   if(replay&&((inherited&&g.f==FN_START)||g.f==92704)){
-    for(int j=0;j<14400;j++)((unsigned long long*)dst)[j]=((unsigned long long*)FN_READY)[j];
+   // Start after the first impact has released FN_READY. No scene banks
+   // are reloaded during the rest of the barn sequence.
+   // Leave the short display intervals near the crate unobstructed.
+   if(replay&&g.f>=92938&&g.f<93201&&g.f!=93089&&g.f!=93101&&layer<49)motionAhead(layer++);
+   Pixel*from=0;
+   if(replay&&((inherited&&g.f==FN_START)||g.f==92704))from=FN_READY;
+   if(replay&&g.f>=93495&&g.f<=93506&&g.f!=93504&&layer==49)
+    from=motionBuffer(g.f-93495-(g.f>=93505));
+   if(replay&&g.f==93507&&layer==49)motionSplit(dst,0);
+   else if(from){
+    for(int j=0;j<14400;j++)((unsigned long long*)dst)[j]=((unsigned long long*)from)[j];
    }else fnDraw(&g,dst,replay);
    storyFlush(dst);
   }
