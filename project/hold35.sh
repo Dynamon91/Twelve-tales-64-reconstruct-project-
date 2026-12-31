@@ -9,7 +9,7 @@ import struct
 from pathlib import Path
 Path('/tmp/controller').write_bytes(b''.join(struct.pack('<I',{10:16|64|256,900:64}.get(i,0)) for i in range(1,3001)))
 PY
-/tmp/check Twelve-Tales-N64-45.z64 3400
+/tmp/check Twelve-Tales-N64-46.z64 3400
 python3 - <<'PY'
 import csv,hashlib,numpy as np
 from pathlib import Path

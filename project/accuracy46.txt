@@ -1,0 +1,8 @@
+8157 source frames indexed, 1825 changed game displays
+Frames compared: 8157
+Mean absolute RGB error at 320 x 180 excluding side margins: 43.712 of 255
+Exact active picture matches: 42
+Largest error at source frame: 90192
+Different displayed images at successive 25 Hz sampling times: 1825
+Without masked interval 7402 46.524
+Gameplay through 93983 52.975

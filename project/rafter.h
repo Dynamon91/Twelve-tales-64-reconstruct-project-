@@ -1,5 +1,5 @@
 #ifndef TAIL_FIT
-#include "tail_track.h"
+#include "contact_track.h"
 #endif
 #ifndef POSE_FIT
 #include "pose_track.h"
@@ -123,9 +123,12 @@ static void loftShot(SqView*v,Last*g){
 #ifdef TAIL_FIT
   motion=trial;
 #else
-  motion=tailTrack[f<93498?(f-93366)/4:33+(f-93498)/3];
+  motion=contactTrack[f<93498?(f-93366)/4:33+(f-93498)/3];
 #endif
   k[1]+=motion[2];
+#if !defined(TAIL_FIT) || defined(CONTACT_FIT)
+  k[0]+=motion[4];h+=motion[5];
+#endif
  }
  BrookCam person=*c;person.y=0;person.aim=k[0];person.pitch=k[1]-47;
  person.z=1400-222*60/h;
