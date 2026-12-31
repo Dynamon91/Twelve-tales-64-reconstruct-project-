@@ -1,0 +1,49 @@
+name: Publish Nintendo 64 Build 51
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/n64-build-51.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SOURCE_REVISION: e0bdf1579bbd8101fb47288ae88be45b528fe037
+      ROM_SHA256: eeee3c639032da325bf61430376aff7700ff99a8599b4e8e32c52fd1827f4c53
+      ROM: Twelve-Tales-N64-51.z64
+    steps:
+      - name: Check out the tested sources
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_REVISION }}
+          persist-credentials: false
+      - name: Compile on Debian 13
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src debian:trixie-slim sh -eu -c '
+            apt-get update -qq
+            apt-get install -y --no-install-recommends gcc-14-mips-linux-gnu binutils-mips-linux-gnu python3 python3-numpy liblz4-1 util-linux
+            python3 restore_banks.py
+            cd project
+            sh build.sh
+            sha256sum -c SHA256SUMS
+            python3 motion51_check.py
+            python3 check_rom.py
+            python3 check_clips.py
+          '
+      - name: Check the cartridge against the emulator-tested build
+        working-directory: project
+        run: |
+          test "$(stat -c %s "$ROM")" = 67108864
+          echo "$ROM_SHA256  $ROM" | sha256sum -c -
+      - name: Release the verified ROM
+        working-directory: project
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create n64-build-51 "$ROM" --repo "$GITHUB_REPOSITORY" --target "$SOURCE_REVISION" \
+            --title "Nintendo 64 · Build 51" --prerelease \
+            --notes "Research prototype for Nintendo 64. Hold B and C-Down and tap Start during the opening to view the barn replay. Tested in emulation. SHA-256 $ROM_SHA256"
